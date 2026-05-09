@@ -1,0 +1,15 @@
+.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+outputs/
+portfolio-output/
+.local/
+.env*
+*.gguf
+*.mp4
+*.webm
+*.log
+*.egg-info/
+build/
+dist/
