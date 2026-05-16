@@ -1,0 +1,7 @@
+{
+  "manifest_sha256": "16168492577d895edb3d8fca9356ee0bb29fcac0e3da8228bedba6ddc4013d49",
+  "review": "Owner reviewed labels against corpus and approved sealing in this session.",
+  "valid": 12,
+  "edge": 9,
+  "development": 5
+}

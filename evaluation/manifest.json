@@ -1,0 +1,508 @@
+[
+  {
+    "file": "corpus/development/INV-701.pdf",
+    "sha256": "5d5cd223c7f0dbafef4ed176b9146e1ca5591c8a13ae96225bb901631c690fe0",
+    "split": "development",
+    "layout": "fr",
+    "state": "valid",
+    "fields": {
+      "invoice.invoice_number": "INV-701",
+      "invoice.invoice_date": "2026-05-12",
+      "supplier.name": "Embruns SARL",
+      "amounts.currency": "EUR",
+      "amounts.subtotal": {
+        "amount": "800.00",
+        "currency": "EUR"
+      },
+      "amounts.tax": {
+        "amount": "160.00",
+        "currency": "EUR"
+      },
+      "amounts.total": {
+        "amount": "960.00",
+        "currency": "EUR"
+      }
+    },
+    "issue": null
+  },
+  {
+    "file": "corpus/development/INV-700.pdf",
+    "sha256": "2a58c8ccd6d81fc36cbe16dbca3968275a772b10b5422b63145968033d9a7ec0",
+    "split": "development",
+    "layout": "fr",
+    "state": "valid",
+    "fields": {
+      "invoice.invoice_number": "INV-700",
+      "invoice.invoice_date": "2026-05-13",
+      "supplier.name": "Embruns SARL",
+      "amounts.currency": "EUR",
+      "amounts.subtotal": {
+        "amount": "500.00",
+        "currency": "EUR"
+      },
+      "amounts.tax": {
+        "amount": "100.00",
+        "currency": "EUR"
+      },
+      "amounts.total": {
+        "amount": "600.00",
+        "currency": "EUR"
+      }
+    },
+    "issue": null
+  },
+  {
+    "file": "corpus/valid/INV-702.pdf",
+    "sha256": "ac7508b37070a015409f069b4d4acaf82e254c8af0d1226d900765f95116b5bc",
+    "split": "valid",
+    "layout": "fr",
+    "state": "valid",
+    "fields": {
+      "invoice.invoice_number": "INV-702",
+      "invoice.invoice_date": "2026-05-14",
+      "supplier.name": "Embruns SARL",
+      "amounts.currency": "EUR",
+      "amounts.subtotal": {
+        "amount": "1000.00",
+        "currency": "EUR"
+      },
+      "amounts.tax": {
+        "amount": "200.00",
+        "currency": "EUR"
+      },
+      "amounts.total": {
+        "amount": "1200.00",
+        "currency": "EUR"
+      }
+    },
+    "issue": null
+  },
+  {
+    "file": "corpus/edge/INV-703.pdf",
+    "sha256": "6b935cea48976e8c32d9fada0683e505c10822c4dc3aab18aa099a94532e9d98",
+    "split": "edge",
+    "layout": "fr",
+    "state": "blocked",
+    "fields": {},
+    "issue": "numeric_inconsistency"
+  },
+  {
+    "file": "corpus/edge/missing.pdf",
+    "sha256": "9e8b70d0b236c1905fe9b8f85149d1e0867aecff674b2f3433132fa101760c15",
+    "split": "edge",
+    "layout": "fr",
+    "state": "blocked",
+    "fields": {},
+    "issue": "required_missing"
+  },
+  {
+    "file": "corpus/edge/date.pdf",
+    "sha256": "5139a858d8517ca938c914363bd8b73b6d89c78c26298142bdccf7c069af1083",
+    "split": "edge",
+    "layout": "fr",
+    "state": "blocked",
+    "fields": {},
+    "issue": "invalid_value"
+  },
+  {
+    "file": "corpus/edge/mixed.pdf",
+    "sha256": "8355c8b87ec906a2b2e36378f51cadd2928c1b1bb2bad3eb9f0000ce344ad180",
+    "split": "edge",
+    "layout": "fr",
+    "state": "blocked",
+    "fields": {},
+    "issue": "invalid_value"
+  },
+  {
+    "file": "corpus/edge/competing.pdf",
+    "sha256": "864486e57475198746c17ee2b572a42adb5ceb4e01af7ff9fdb4ee34ae2b25ca",
+    "split": "edge",
+    "layout": null,
+    "state": "ambiguous",
+    "fields": {},
+    "issue": null
+  },
+  {
+    "file": "corpus/valid/INV-704.pdf",
+    "sha256": "0948c2d02414c4ecb5a9193716fed4477a6962613bc44bc60053cc8bcc352769",
+    "split": "valid",
+    "layout": "fr",
+    "state": "valid",
+    "fields": {
+      "invoice.invoice_number": "INV-704",
+      "invoice.invoice_date": "2026-05-15",
+      "supplier.name": "Embruns SARL",
+      "amounts.currency": "EUR",
+      "amounts.subtotal": {
+        "amount": "30.25",
+        "currency": "EUR"
+      },
+      "amounts.tax": {
+        "amount": "6.05",
+        "currency": "EUR"
+      },
+      "amounts.total": {
+        "amount": "36.30",
+        "currency": "EUR"
+      }
+    },
+    "issue": null
+  },
+  {
+    "file": "corpus/valid/INV-705.pdf",
+    "sha256": "1b50c71e86265f93a630406253de937d4054b4a19bb471050144796e8c51eaac",
+    "split": "valid",
+    "layout": "fr",
+    "state": "valid",
+    "fields": {
+      "invoice.invoice_number": "INV-705",
+      "invoice.invoice_date": "2026-05-16",
+      "supplier.name": "Embruns SARL",
+      "amounts.currency": "EUR",
+      "amounts.subtotal": {
+        "amount": "83.50",
+        "currency": "EUR"
+      },
+      "amounts.tax": {
+        "amount": "16.70",
+        "currency": "EUR"
+      },
+      "amounts.total": {
+        "amount": "100.20",
+        "currency": "EUR"
+      }
+    },
+    "issue": null
+  },
+  {
+    "file": "corpus/valid/INV-706.pdf",
+    "sha256": "92424b20ef8af9fb25e7523c38086fbf9fdd72ce3138c6af713df18c355354ac",
+    "split": "valid",
+    "layout": "fr",
+    "state": "valid",
+    "fields": {
+      "invoice.invoice_number": "INV-706",
+      "invoice.invoice_date": "2026-05-17",
+      "supplier.name": "Embruns SARL",
+      "amounts.currency": "EUR",
+      "amounts.subtotal": {
+        "amount": "14.00",
+        "currency": "EUR"
+      },
+      "amounts.tax": {
+        "amount": "2.80",
+        "currency": "EUR"
+      },
+      "amounts.total": {
+        "amount": "16.80",
+        "currency": "EUR"
+      }
+    },
+    "issue": null
+  },
+  {
+    "file": "corpus/valid/INV-707.pdf",
+    "sha256": "8f7e471dd96d3471f52bc5a6e9a3abb6852411489f7cda2b29ac274e4c147605",
+    "split": "valid",
+    "layout": "fr",
+    "state": "valid",
+    "fields": {
+      "invoice.invoice_number": "INV-707",
+      "invoice.invoice_date": "2026-05-18",
+      "supplier.name": "Embruns SARL",
+      "amounts.currency": "EUR",
+      "amounts.subtotal": {
+        "amount": "765.30",
+        "currency": "EUR"
+      },
+      "amounts.tax": {
+        "amount": "153.06",
+        "currency": "EUR"
+      },
+      "amounts.total": {
+        "amount": "918.36",
+        "currency": "EUR"
+      }
+    },
+    "issue": null
+  },
+  {
+    "file": "corpus/valid/INV-708.pdf",
+    "sha256": "8157f9d67a692816b1fa08e8100182ffeb447c3fe6d7f514f1e13ea19eb32e6b",
+    "split": "valid",
+    "layout": "fr",
+    "state": "valid",
+    "fields": {
+      "invoice.invoice_number": "INV-708",
+      "invoice.invoice_date": "2026-05-19",
+      "supplier.name": "Embruns SARL",
+      "amounts.currency": "EUR",
+      "amounts.subtotal": {
+        "amount": "49.95",
+        "currency": "EUR"
+      },
+      "amounts.tax": {
+        "amount": "9.99",
+        "currency": "EUR"
+      },
+      "amounts.total": {
+        "amount": "59.94",
+        "currency": "EUR"
+      }
+    },
+    "issue": null
+  },
+  {
+    "file": "corpus/development/CF-701.pdf",
+    "sha256": "452a967b8aeda0f695bec3941f204fdd8a447bba4da49dfe8a88d23775e09f53",
+    "split": "development",
+    "layout": "en",
+    "state": "valid",
+    "fields": {
+      "invoice.invoice_number": "CF-701",
+      "invoice.invoice_date": "2026-05-12",
+      "supplier.name": "Copper Fern Ltd",
+      "amounts.currency": "USD",
+      "amounts.subtotal": {
+        "amount": "800.00",
+        "currency": "USD"
+      },
+      "amounts.tax": {
+        "amount": "160.00",
+        "currency": "USD"
+      },
+      "amounts.total": {
+        "amount": "960.00",
+        "currency": "USD"
+      }
+    },
+    "issue": null
+  },
+  {
+    "file": "corpus/development/CF-700.pdf",
+    "sha256": "bc1af4f609b44b527fec42b6a7baadf62ca8df571cab4f3f17c7517f09820084",
+    "split": "development",
+    "layout": "en",
+    "state": "valid",
+    "fields": {
+      "invoice.invoice_number": "CF-700",
+      "invoice.invoice_date": "2026-05-13",
+      "supplier.name": "Copper Fern Ltd",
+      "amounts.currency": "USD",
+      "amounts.subtotal": {
+        "amount": "500.00",
+        "currency": "USD"
+      },
+      "amounts.tax": {
+        "amount": "100.00",
+        "currency": "USD"
+      },
+      "amounts.total": {
+        "amount": "600.00",
+        "currency": "USD"
+      }
+    },
+    "issue": null
+  },
+  {
+    "file": "corpus/valid/CF-702.pdf",
+    "sha256": "7668339e21d9524dc6fe3b668502fd47d3e0c21ecaf92ec56252b521bde791f4",
+    "split": "valid",
+    "layout": "en",
+    "state": "valid",
+    "fields": {
+      "invoice.invoice_number": "CF-702",
+      "invoice.invoice_date": "2026-05-14",
+      "supplier.name": "Copper Fern Ltd",
+      "amounts.currency": "USD",
+      "amounts.subtotal": {
+        "amount": "1000.00",
+        "currency": "USD"
+      },
+      "amounts.tax": {
+        "amount": "200.00",
+        "currency": "USD"
+      },
+      "amounts.total": {
+        "amount": "1200.00",
+        "currency": "USD"
+      }
+    },
+    "issue": null
+  },
+  {
+    "file": "corpus/valid/CF-704.pdf",
+    "sha256": "9f5078a3ee3ecd935431c22664d3c59c1763f05348eb94215d23a0c8ab4bc468",
+    "split": "valid",
+    "layout": "en",
+    "state": "valid",
+    "fields": {
+      "invoice.invoice_number": "CF-704",
+      "invoice.invoice_date": "2026-05-15",
+      "supplier.name": "Copper Fern Ltd",
+      "amounts.currency": "USD",
+      "amounts.subtotal": {
+        "amount": "30.25",
+        "currency": "USD"
+      },
+      "amounts.tax": {
+        "amount": "6.05",
+        "currency": "USD"
+      },
+      "amounts.total": {
+        "amount": "36.30",
+        "currency": "USD"
+      }
+    },
+    "issue": null
+  },
+  {
+    "file": "corpus/valid/CF-705.pdf",
+    "sha256": "d8712c86e91db4f27152d16379abd5c8bcc6a60535630d23c5dde0b8c5675eff",
+    "split": "valid",
+    "layout": "en",
+    "state": "valid",
+    "fields": {
+      "invoice.invoice_number": "CF-705",
+      "invoice.invoice_date": "2026-05-16",
+      "supplier.name": "Copper Fern Ltd",
+      "amounts.currency": "USD",
+      "amounts.subtotal": {
+        "amount": "83.50",
+        "currency": "USD"
+      },
+      "amounts.tax": {
+        "amount": "16.70",
+        "currency": "USD"
+      },
+      "amounts.total": {
+        "amount": "100.20",
+        "currency": "USD"
+      }
+    },
+    "issue": null
+  },
+  {
+    "file": "corpus/valid/CF-706.pdf",
+    "sha256": "bb11f79a19b01cc357db1cc0e317eab9821f2c96275146b439bafe8d9eb115f1",
+    "split": "valid",
+    "layout": "en",
+    "state": "valid",
+    "fields": {
+      "invoice.invoice_number": "CF-706",
+      "invoice.invoice_date": "2026-05-17",
+      "supplier.name": "Copper Fern Ltd",
+      "amounts.currency": "USD",
+      "amounts.subtotal": {
+        "amount": "14.00",
+        "currency": "USD"
+      },
+      "amounts.tax": {
+        "amount": "2.80",
+        "currency": "USD"
+      },
+      "amounts.total": {
+        "amount": "16.80",
+        "currency": "USD"
+      }
+    },
+    "issue": null
+  },
+  {
+    "file": "corpus/valid/CF-707.pdf",
+    "sha256": "94961290a34eaec117d43798d7266abf8b7e0e7123be1d9d4caa2265db0536bf",
+    "split": "valid",
+    "layout": "en",
+    "state": "valid",
+    "fields": {
+      "invoice.invoice_number": "CF-707",
+      "invoice.invoice_date": "2026-05-18",
+      "supplier.name": "Copper Fern Ltd",
+      "amounts.currency": "USD",
+      "amounts.subtotal": {
+        "amount": "765.30",
+        "currency": "USD"
+      },
+      "amounts.tax": {
+        "amount": "153.06",
+        "currency": "USD"
+      },
+      "amounts.total": {
+        "amount": "918.36",
+        "currency": "USD"
+      }
+    },
+    "issue": null
+  },
+  {
+    "file": "corpus/valid/CF-708.pdf",
+    "sha256": "77a39d63a72eec0800fc3f9df792752e050b9fea386652533be50fc8db0e8dea",
+    "split": "valid",
+    "layout": "en",
+    "state": "valid",
+    "fields": {
+      "invoice.invoice_number": "CF-708",
+      "invoice.invoice_date": "2026-05-19",
+      "supplier.name": "Copper Fern Ltd",
+      "amounts.currency": "USD",
+      "amounts.subtotal": {
+        "amount": "49.95",
+        "currency": "USD"
+      },
+      "amounts.tax": {
+        "amount": "9.99",
+        "currency": "USD"
+      },
+      "amounts.total": {
+        "amount": "59.94",
+        "currency": "USD"
+      }
+    },
+    "issue": null
+  },
+  {
+    "file": "corpus/edge/unrelated.pdf",
+    "sha256": "f57a96b11c311e6bc7c7befc8d263b605bea9964d56df5abe7be5934b8c67593",
+    "split": "edge",
+    "layout": null,
+    "state": "unknown",
+    "fields": {},
+    "issue": null
+  },
+  {
+    "file": "corpus/edge/other-layout.pdf",
+    "sha256": "b479e486fb368292c40f806bd592d8bfdf16096aa4debb4574866a3101e22304",
+    "split": "edge",
+    "layout": null,
+    "state": "unknown",
+    "fields": {},
+    "issue": null
+  },
+  {
+    "file": "corpus/edge/blank.pdf",
+    "sha256": "fb89d6d3c59ff07f04fc57337a5e31f64ba60365e4edb90c0d8a3bbc2a028a68",
+    "split": "edge",
+    "layout": null,
+    "state": "unsupported",
+    "fields": {},
+    "issue": null
+  },
+  {
+    "file": "corpus/edge/corrupt.pdf",
+    "sha256": "157b17bf3e7ce0841d20aad93182c51f1595df18954cfc44d9548ef1711d5153",
+    "split": "edge",
+    "layout": null,
+    "state": "unsupported",
+    "fields": {},
+    "issue": "corrupt"
+  },
+  {
+    "file": "corpus/development/one-anchor.pdf",
+    "sha256": "279e3c95b4cfeb1fcae72c62b2c619f7dca287add897bb7fe1bac85849570efd",
+    "split": "development",
+    "layout": null,
+    "state": "unknown",
+    "fields": {},
+    "issue": null
+  }
+]
