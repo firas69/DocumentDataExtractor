@@ -1,0 +1,23 @@
+{
+  "name": "Copper Fern Studio",
+  "currency": "USD",
+  "decimal": ".",
+  "proposal": {
+    "profile": "supplier-invoice-v1",
+    "anchors": [
+      1,
+      2
+    ],
+    "mappings": {
+      "invoice.invoice_number": 3,
+      "invoice.invoice_date": 4,
+      "supplier.name": 5,
+      "amounts.total": 9,
+      "amounts.currency": 6,
+      "amounts.subtotal": 7,
+      "amounts.tax": 8,
+      "amounts.discount": 0,
+      "amounts.shipping": 0
+    }
+  }
+}
