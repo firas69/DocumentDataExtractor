@@ -1,0 +1,22 @@
+{
+  "embruns": {
+    "attempt": 1,
+    "proposal_hash": "aa05446c2d9809581af8d21379791109b6a4600424025ecfeb9d0d811a2c9f44",
+    "prompt_version": "line-mapping-2",
+    "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "corrections": {
+      "supplier.name": 5
+    },
+    "reason": "Line 1 is a routing heading. Line 5 contains the printed supplier label and legal name."
+  },
+  "copper-fern": {
+    "attempt": 1,
+    "proposal_hash": "aa05446c2d9809581af8d21379791109b6a4600424025ecfeb9d0d811a2c9f44",
+    "prompt_version": "line-mapping-2",
+    "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "corrections": {
+      "supplier.name": 5
+    },
+    "reason": "Line 1 is a routing heading. Line 5 contains the printed supplier label and legal name."
+  }
+}

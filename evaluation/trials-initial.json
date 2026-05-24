@@ -1,0 +1,212 @@
+[
+  {
+    "layout": "embruns",
+    "attempt": 1,
+    "proposal": {
+      "profile": "supplier-invoice-v1",
+      "anchors": [
+        2,
+        5
+      ],
+      "mappings": {
+        "invoice.invoice_number": 3,
+        "invoice.invoice_date": 4,
+        "supplier.name": 5,
+        "amounts.total": 9,
+        "amounts.currency": 6,
+        "amounts.subtotal": 7,
+        "amounts.tax": 8,
+        "amounts.discount": 0,
+        "amounts.shipping": 0
+      }
+    },
+    "correct_mappings": 9,
+    "error": "Anchor must be a recurring static heading: 'Fournisseur: Embruns SARL'.",
+    "model": "qwen2.5:7b-instruct",
+    "prompt_version": "line-mapping-1",
+    "calls": 1,
+    "schema_valid": true,
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "total_duration": 64336748900,
+    "load_duration": 17700162500,
+    "prompt_eval_count": 540,
+    "eval_count": 120,
+    "eval_duration": 23628955000,
+    "seconds": 64.47
+  },
+  {
+    "layout": "embruns",
+    "attempt": 2,
+    "proposal": {
+      "profile": "supplier-invoice-v1",
+      "anchors": [
+        2,
+        5
+      ],
+      "mappings": {
+        "invoice.invoice_number": 3,
+        "invoice.invoice_date": 4,
+        "supplier.name": 5,
+        "amounts.total": 9,
+        "amounts.currency": 6,
+        "amounts.subtotal": 7,
+        "amounts.tax": 8,
+        "amounts.discount": 0,
+        "amounts.shipping": 0
+      }
+    },
+    "correct_mappings": 9,
+    "error": "Anchor must be a recurring static heading: 'Fournisseur: Embruns SARL'.",
+    "model": "qwen2.5:7b-instruct",
+    "prompt_version": "line-mapping-1",
+    "calls": 1,
+    "schema_valid": true,
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "total_duration": 23784832900,
+    "load_duration": 11981000,
+    "prompt_eval_count": 540,
+    "eval_count": 120,
+    "eval_duration": 23524822000,
+    "seconds": 23.816
+  },
+  {
+    "layout": "embruns",
+    "attempt": 3,
+    "proposal": {
+      "profile": "supplier-invoice-v1",
+      "anchors": [
+        2,
+        5
+      ],
+      "mappings": {
+        "invoice.invoice_number": 3,
+        "invoice.invoice_date": 4,
+        "supplier.name": 5,
+        "amounts.total": 9,
+        "amounts.currency": 6,
+        "amounts.subtotal": 7,
+        "amounts.tax": 8,
+        "amounts.discount": 0,
+        "amounts.shipping": 0
+      }
+    },
+    "correct_mappings": 9,
+    "error": "Anchor must be a recurring static heading: 'Fournisseur: Embruns SARL'.",
+    "model": "qwen2.5:7b-instruct",
+    "prompt_version": "line-mapping-1",
+    "calls": 1,
+    "schema_valid": true,
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "total_duration": 24036071300,
+    "load_duration": 12971200,
+    "prompt_eval_count": 540,
+    "eval_count": 120,
+    "eval_duration": 23718331000,
+    "seconds": 24.063
+  },
+  {
+    "layout": "copper-fern",
+    "attempt": 1,
+    "proposal": {
+      "profile": "supplier-invoice-v1",
+      "anchors": [
+        5,
+        6
+      ],
+      "mappings": {
+        "invoice.invoice_number": 3,
+        "invoice.invoice_date": 4,
+        "supplier.name": 5,
+        "amounts.total": 9,
+        "amounts.currency": 6,
+        "amounts.subtotal": 7,
+        "amounts.tax": 8,
+        "amounts.discount": 0,
+        "amounts.shipping": 0
+      }
+    },
+    "correct_mappings": 9,
+    "error": "Anchor must be a recurring static heading: 'Issued by: Copper Fern Ltd'.",
+    "model": "qwen2.5:7b-instruct",
+    "prompt_version": "line-mapping-1",
+    "calls": 1,
+    "schema_valid": true,
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "total_duration": 34132283100,
+    "load_duration": 10604800,
+    "prompt_eval_count": 516,
+    "eval_count": 120,
+    "eval_duration": 23504070000,
+    "seconds": 34.157
+  },
+  {
+    "layout": "copper-fern",
+    "attempt": 2,
+    "proposal": {
+      "profile": "supplier-invoice-v1",
+      "anchors": [
+        5,
+        6
+      ],
+      "mappings": {
+        "invoice.invoice_number": 3,
+        "invoice.invoice_date": 4,
+        "supplier.name": 5,
+        "amounts.total": 9,
+        "amounts.currency": 6,
+        "amounts.subtotal": 7,
+        "amounts.tax": 8,
+        "amounts.discount": 0,
+        "amounts.shipping": 0
+      }
+    },
+    "correct_mappings": 9,
+    "error": "Anchor must be a recurring static heading: 'Issued by: Copper Fern Ltd'.",
+    "model": "qwen2.5:7b-instruct",
+    "prompt_version": "line-mapping-1",
+    "calls": 1,
+    "schema_valid": true,
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "total_duration": 21944391100,
+    "load_duration": 14443600,
+    "prompt_eval_count": 516,
+    "eval_count": 120,
+    "eval_duration": 21674778000,
+    "seconds": 21.967
+  },
+  {
+    "layout": "copper-fern",
+    "attempt": 3,
+    "proposal": {
+      "profile": "supplier-invoice-v1",
+      "anchors": [
+        5,
+        6
+      ],
+      "mappings": {
+        "invoice.invoice_number": 3,
+        "invoice.invoice_date": 4,
+        "supplier.name": 5,
+        "amounts.total": 9,
+        "amounts.currency": 6,
+        "amounts.subtotal": 7,
+        "amounts.tax": 8,
+        "amounts.discount": 0,
+        "amounts.shipping": 0
+      }
+    },
+    "correct_mappings": 9,
+    "error": "Anchor must be a recurring static heading: 'Issued by: Copper Fern Ltd'.",
+    "model": "qwen2.5:7b-instruct",
+    "prompt_version": "line-mapping-1",
+    "calls": 1,
+    "schema_valid": true,
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "total_duration": 22503795800,
+    "load_duration": 12854800,
+    "prompt_eval_count": 516,
+    "eval_count": 120,
+    "eval_duration": 22260696000,
+    "seconds": 22.523
+  }
+]

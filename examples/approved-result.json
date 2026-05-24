@@ -1,0 +1,174 @@
+{
+  "record_id": "db92f27f70ab41a7aa65f224954a3cd0",
+  "source_sha256": "ac7508b37070a015409f069b4d4acaf82e254c8af0d1226d900765f95116b5bc",
+  "source_file": "INV-702.pdf",
+  "review_state": "approved",
+  "review": {
+    "binding": "cea38a4fe161b7a01f1103599733dacb660a5e927f37c6cf9dc425fb04136d6e",
+    "at": "2026-12-13T12:10:57.168979+00:00",
+    "reason": "Evaluation comparator matched all source fields."
+  },
+  "document_id": "INV-702",
+  "blueprint_id": "supplier-atelier-des-embruns",
+  "document_family": "supplier_invoice",
+  "extracted_data": {
+    "invoice": {
+      "invoice_number": "INV-702",
+      "invoice_date": "2026-05-14"
+    },
+    "supplier": {
+      "name": "Embruns SARL"
+    },
+    "amounts": {
+      "total": {
+        "amount": "1200.00",
+        "currency": "EUR"
+      },
+      "currency": "EUR",
+      "subtotal": {
+        "amount": "1000.00",
+        "currency": "EUR"
+      },
+      "tax": {
+        "amount": "200.00",
+        "currency": "EUR"
+      }
+    }
+  },
+  "confidence": {
+    "invoice.invoice_number": 0.85,
+    "invoice.invoice_date": 0.85,
+    "supplier.name": 0.85,
+    "amounts.total": 0.85,
+    "amounts.currency": 0.85,
+    "amounts.subtotal": 0.85,
+    "amounts.tax": 0.85
+  },
+  "field_trace": {
+    "invoice.invoice_number": {
+      "raw_value": "INV-702",
+      "value": "INV-702",
+      "source": {
+        "page": 1,
+        "label_line": 3,
+        "line": 3,
+        "text": "Réf. facture: INV-702",
+        "label_text": "Réf. facture: INV-702"
+      },
+      "strategy": "literal_label",
+      "context": null,
+      "derived": false,
+      "status": "present"
+    },
+    "invoice.invoice_date": {
+      "raw_value": "2026-05-14",
+      "value": "2026-05-14",
+      "source": {
+        "page": 1,
+        "label_line": 4,
+        "line": 4,
+        "text": "Date d'émission: 2026-05-14",
+        "label_text": "Date d'émission: 2026-05-14"
+      },
+      "strategy": "literal_label",
+      "context": null,
+      "derived": false,
+      "status": "present"
+    },
+    "supplier.name": {
+      "raw_value": "Embruns SARL",
+      "value": "Embruns SARL",
+      "source": {
+        "page": 1,
+        "label_line": 5,
+        "line": 5,
+        "text": "Fournisseur: Embruns SARL",
+        "label_text": "Fournisseur: Embruns SARL"
+      },
+      "strategy": "literal_label",
+      "context": null,
+      "derived": false,
+      "status": "present"
+    },
+    "amounts.total": {
+      "raw_value": "1200,00",
+      "value": {
+        "amount": "1200.00",
+        "currency": "EUR"
+      },
+      "source": {
+        "page": 1,
+        "label_line": 9,
+        "line": 9,
+        "text": "Net à payer: 1200,00",
+        "label_text": "Net à payer: 1200,00"
+      },
+      "strategy": "literal_label",
+      "context": null,
+      "derived": false,
+      "status": "present"
+    },
+    "amounts.currency": {
+      "raw_value": "EUR",
+      "value": "EUR",
+      "source": {
+        "page": 1,
+        "label_line": 6,
+        "line": 6,
+        "text": "Devise: EUR",
+        "label_text": "Devise: EUR"
+      },
+      "strategy": "literal_label",
+      "context": null,
+      "derived": false,
+      "status": "present"
+    },
+    "amounts.subtotal": {
+      "raw_value": "1000,00",
+      "value": {
+        "amount": "1000.00",
+        "currency": "EUR"
+      },
+      "source": {
+        "page": 1,
+        "label_line": 7,
+        "line": 7,
+        "text": "Montant HT: 1000,00",
+        "label_text": "Montant HT: 1000,00"
+      },
+      "strategy": "literal_label",
+      "context": null,
+      "derived": false,
+      "status": "present"
+    },
+    "amounts.tax": {
+      "raw_value": "200,00",
+      "value": {
+        "amount": "200.00",
+        "currency": "EUR"
+      },
+      "source": {
+        "page": 1,
+        "label_line": 8,
+        "line": 8,
+        "text": "TVA: 200,00",
+        "label_text": "TVA: 200,00"
+      },
+      "strategy": "literal_label",
+      "context": null,
+      "derived": false,
+      "status": "present"
+    }
+  },
+  "warnings": [],
+  "metadata": {
+    "engine_version": "0.2.0",
+    "blueprint_hash": "857fea9975f44da29fb04c3ed322311edc347c18a9aaed7bd4b6b66c879fcc5a",
+    "blueprint_version": "ac3ba3b4a9e5",
+    "balance_check": "evaluated",
+    "fields_attempted": 7,
+    "fields_extracted": 7,
+    "tables_attempted": 0,
+    "tables_extracted": 0
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "live": {
+    "mode": "live",
+    "onboarding_seconds": 124.182,
+    "edits": {
+      "supplier.name": {
+        "original": 1,
+        "reviewed": 5
+      }
+    },
+    "model": "qwen2.5:7b-instruct",
+    "generation_seconds": 108.4085722000018,
+    "model_port_closed_before_runtime": true,
+    "runtime_calls": 0,
+    "total_calls": 1,
+    "blueprint_hash": "857fea9975f44da29fb04c3ed322311edc347c18a9aaed7bd4b6b66c879fcc5a",
+    "version": "ac3ba3b4a9e5",
+    "exported": [
+      "INV-702.pdf"
+    ],
+    "export_sha256": "dd9b28756bdf104363faefe5dbb31caaea4708affaea2a3a54f29a829070d0bd"
+  },
+  "manual": {
+    "mode": "manual entry",
+    "onboarding_seconds": 18.712,
+    "edits": {},
+    "model": null,
+    "generation_seconds": null,
+    "model_port_closed_before_runtime": true,
+    "runtime_calls": 0,
+    "total_calls": 0,
+    "blueprint_hash": "857fea9975f44da29fb04c3ed322311edc347c18a9aaed7bd4b6b66c879fcc5a",
+    "version": "ac3ba3b4a9e5",
+    "exported": [
+      "INV-702.pdf"
+    ],
+    "export_sha256": "914b2d56e4f7357e91cea227413df44d624e79c40e2c306c567c9f324d6430f9"
+  }
+}

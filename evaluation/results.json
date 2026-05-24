@@ -1,0 +1,1886 @@
+{
+  "environment": {
+    "python": "3.13.7",
+    "os": "Windows-11-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel"
+  },
+  "valid": 12,
+  "negative": 9,
+  "model_calls": 0,
+  "assisted_layouts": [
+    "fr",
+    "en"
+  ],
+  "arms": {
+    "existing": {
+      "counts": {
+        "known_correct": 0,
+        "complete": 0,
+        "false_blocks": 0,
+        "unsafe_eligible": 0,
+        "correct_abstention": 4,
+        "defect_detected": 0,
+        "false_accepts": 0,
+        "exported": 0
+      },
+      "gates": {
+        "known_routing_at_least_90_percent": false,
+        "required_accuracy_at_least_90_percent": false,
+        "every_export_matches_source": false,
+        "negative_exports_zero": true
+      },
+      "required_exact": {
+        "invoice.invoice_number": 0,
+        "invoice.invoice_date": 0,
+        "supplier.name": 0,
+        "amounts.total": 0,
+        "amounts.currency": 0
+      },
+      "mean_ms": 3.83,
+      "cases": [
+        {
+          "file": "INV-702.pdf",
+          "expected": "valid",
+          "route": "unknown",
+          "blueprint": null,
+          "review": "unknown",
+          "fields": {
+            "invoice.invoice_number": false,
+            "invoice.invoice_date": false,
+            "supplier.name": false,
+            "amounts.currency": false,
+            "amounts.subtotal": false,
+            "amounts.tax": false,
+            "amounts.total": false
+          },
+          "evidence": false,
+          "issues": [],
+          "extracted_data": null,
+          "milliseconds": 17.64
+        },
+        {
+          "file": "INV-703.pdf",
+          "expected": "blocked",
+          "route": "unknown",
+          "blueprint": null,
+          "review": "unknown",
+          "fields": {},
+          "evidence": false,
+          "issues": [],
+          "extracted_data": null,
+          "milliseconds": 3.26
+        },
+        {
+          "file": "missing.pdf",
+          "expected": "blocked",
+          "route": "unknown",
+          "blueprint": null,
+          "review": "unknown",
+          "fields": {},
+          "evidence": false,
+          "issues": [],
+          "extracted_data": null,
+          "milliseconds": 2.53
+        },
+        {
+          "file": "date.pdf",
+          "expected": "blocked",
+          "route": "unknown",
+          "blueprint": null,
+          "review": "unknown",
+          "fields": {},
+          "evidence": false,
+          "issues": [],
+          "extracted_data": null,
+          "milliseconds": 2.86
+        },
+        {
+          "file": "mixed.pdf",
+          "expected": "blocked",
+          "route": "unknown",
+          "blueprint": null,
+          "review": "unknown",
+          "fields": {},
+          "evidence": false,
+          "issues": [],
+          "extracted_data": null,
+          "milliseconds": 4.15
+        },
+        {
+          "file": "competing.pdf",
+          "expected": "ambiguous",
+          "route": "unknown",
+          "blueprint": null,
+          "review": "unknown",
+          "fields": {},
+          "evidence": false,
+          "issues": [],
+          "extracted_data": null,
+          "milliseconds": 4.33
+        },
+        {
+          "file": "INV-704.pdf",
+          "expected": "valid",
+          "route": "unknown",
+          "blueprint": null,
+          "review": "unknown",
+          "fields": {
+            "invoice.invoice_number": false,
+            "invoice.invoice_date": false,
+            "supplier.name": false,
+            "amounts.currency": false,
+            "amounts.subtotal": false,
+            "amounts.tax": false,
+            "amounts.total": false
+          },
+          "evidence": false,
+          "issues": [],
+          "extracted_data": null,
+          "milliseconds": 4.47
+        },
+        {
+          "file": "INV-705.pdf",
+          "expected": "valid",
+          "route": "unknown",
+          "blueprint": null,
+          "review": "unknown",
+          "fields": {
+            "invoice.invoice_number": false,
+            "invoice.invoice_date": false,
+            "supplier.name": false,
+            "amounts.currency": false,
+            "amounts.subtotal": false,
+            "amounts.tax": false,
+            "amounts.total": false
+          },
+          "evidence": false,
+          "issues": [],
+          "extracted_data": null,
+          "milliseconds": 3.83
+        },
+        {
+          "file": "INV-706.pdf",
+          "expected": "valid",
+          "route": "unknown",
+          "blueprint": null,
+          "review": "unknown",
+          "fields": {
+            "invoice.invoice_number": false,
+            "invoice.invoice_date": false,
+            "supplier.name": false,
+            "amounts.currency": false,
+            "amounts.subtotal": false,
+            "amounts.tax": false,
+            "amounts.total": false
+          },
+          "evidence": false,
+          "issues": [],
+          "extracted_data": null,
+          "milliseconds": 3.3
+        },
+        {
+          "file": "INV-707.pdf",
+          "expected": "valid",
+          "route": "unknown",
+          "blueprint": null,
+          "review": "unknown",
+          "fields": {
+            "invoice.invoice_number": false,
+            "invoice.invoice_date": false,
+            "supplier.name": false,
+            "amounts.currency": false,
+            "amounts.subtotal": false,
+            "amounts.tax": false,
+            "amounts.total": false
+          },
+          "evidence": false,
+          "issues": [],
+          "extracted_data": null,
+          "milliseconds": 2.15
+        },
+        {
+          "file": "INV-708.pdf",
+          "expected": "valid",
+          "route": "unknown",
+          "blueprint": null,
+          "review": "unknown",
+          "fields": {
+            "invoice.invoice_number": false,
+            "invoice.invoice_date": false,
+            "supplier.name": false,
+            "amounts.currency": false,
+            "amounts.subtotal": false,
+            "amounts.tax": false,
+            "amounts.total": false
+          },
+          "evidence": false,
+          "issues": [],
+          "extracted_data": null,
+          "milliseconds": 4.11
+        },
+        {
+          "file": "CF-702.pdf",
+          "expected": "valid",
+          "route": "unknown",
+          "blueprint": null,
+          "review": "unknown",
+          "fields": {
+            "invoice.invoice_number": false,
+            "invoice.invoice_date": false,
+            "supplier.name": false,
+            "amounts.currency": false,
+            "amounts.subtotal": false,
+            "amounts.tax": false,
+            "amounts.total": false
+          },
+          "evidence": false,
+          "issues": [],
+          "extracted_data": null,
+          "milliseconds": 3.17
+        },
+        {
+          "file": "CF-704.pdf",
+          "expected": "valid",
+          "route": "unknown",
+          "blueprint": null,
+          "review": "unknown",
+          "fields": {
+            "invoice.invoice_number": false,
+            "invoice.invoice_date": false,
+            "supplier.name": false,
+            "amounts.currency": false,
+            "amounts.subtotal": false,
+            "amounts.tax": false,
+            "amounts.total": false
+          },
+          "evidence": false,
+          "issues": [],
+          "extracted_data": null,
+          "milliseconds": 2.92
+        },
+        {
+          "file": "CF-705.pdf",
+          "expected": "valid",
+          "route": "unknown",
+          "blueprint": null,
+          "review": "unknown",
+          "fields": {
+            "invoice.invoice_number": false,
+            "invoice.invoice_date": false,
+            "supplier.name": false,
+            "amounts.currency": false,
+            "amounts.subtotal": false,
+            "amounts.tax": false,
+            "amounts.total": false
+          },
+          "evidence": false,
+          "issues": [],
+          "extracted_data": null,
+          "milliseconds": 3.12
+        },
+        {
+          "file": "CF-706.pdf",
+          "expected": "valid",
+          "route": "unknown",
+          "blueprint": null,
+          "review": "unknown",
+          "fields": {
+            "invoice.invoice_number": false,
+            "invoice.invoice_date": false,
+            "supplier.name": false,
+            "amounts.currency": false,
+            "amounts.subtotal": false,
+            "amounts.tax": false,
+            "amounts.total": false
+          },
+          "evidence": false,
+          "issues": [],
+          "extracted_data": null,
+          "milliseconds": 2.34
+        },
+        {
+          "file": "CF-707.pdf",
+          "expected": "valid",
+          "route": "unknown",
+          "blueprint": null,
+          "review": "unknown",
+          "fields": {
+            "invoice.invoice_number": false,
+            "invoice.invoice_date": false,
+            "supplier.name": false,
+            "amounts.currency": false,
+            "amounts.subtotal": false,
+            "amounts.tax": false,
+            "amounts.total": false
+          },
+          "evidence": false,
+          "issues": [],
+          "extracted_data": null,
+          "milliseconds": 3.07
+        },
+        {
+          "file": "CF-708.pdf",
+          "expected": "valid",
+          "route": "unknown",
+          "blueprint": null,
+          "review": "unknown",
+          "fields": {
+            "invoice.invoice_number": false,
+            "invoice.invoice_date": false,
+            "supplier.name": false,
+            "amounts.currency": false,
+            "amounts.subtotal": false,
+            "amounts.tax": false,
+            "amounts.total": false
+          },
+          "evidence": false,
+          "issues": [],
+          "extracted_data": null,
+          "milliseconds": 4.04
+        },
+        {
+          "file": "unrelated.pdf",
+          "expected": "unknown",
+          "route": "unknown",
+          "blueprint": null,
+          "review": "unknown",
+          "fields": {},
+          "evidence": false,
+          "issues": [],
+          "extracted_data": null,
+          "milliseconds": 3.91
+        },
+        {
+          "file": "other-layout.pdf",
+          "expected": "unknown",
+          "route": "unknown",
+          "blueprint": null,
+          "review": "unknown",
+          "fields": {},
+          "evidence": false,
+          "issues": [],
+          "extracted_data": null,
+          "milliseconds": 3.13
+        },
+        {
+          "file": "blank.pdf",
+          "expected": "unsupported",
+          "route": "unsupported",
+          "blueprint": null,
+          "review": "unsupported",
+          "fields": {},
+          "evidence": false,
+          "issues": [],
+          "extracted_data": null,
+          "milliseconds": 1.52
+        },
+        {
+          "file": "corrupt.pdf",
+          "expected": "unsupported",
+          "route": "unsupported",
+          "blueprint": null,
+          "review": "unsupported",
+          "fields": {},
+          "evidence": false,
+          "issues": [],
+          "extracted_data": null,
+          "milliseconds": 0.59
+        }
+      ]
+    },
+    "manual": {
+      "counts": {
+        "known_correct": 12,
+        "complete": 12,
+        "false_blocks": 0,
+        "unsafe_eligible": 0,
+        "correct_abstention": 5,
+        "defect_detected": 4,
+        "false_accepts": 0,
+        "exported": 12
+      },
+      "gates": {
+        "known_routing_at_least_90_percent": true,
+        "required_accuracy_at_least_90_percent": true,
+        "every_export_matches_source": true,
+        "negative_exports_zero": true
+      },
+      "required_exact": {
+        "invoice.invoice_number": 12,
+        "invoice.invoice_date": 12,
+        "supplier.name": 12,
+        "amounts.total": 12,
+        "amounts.currency": 12
+      },
+      "mean_ms": 3.82,
+      "cases": [
+        {
+          "file": "INV-702.pdf",
+          "expected": "valid",
+          "route": "known",
+          "blueprint": "supplier-atelier-des-embruns",
+          "review": "approved",
+          "fields": {
+            "invoice.invoice_number": true,
+            "invoice.invoice_date": true,
+            "supplier.name": true,
+            "amounts.currency": true,
+            "amounts.subtotal": true,
+            "amounts.tax": true,
+            "amounts.total": true
+          },
+          "evidence": true,
+          "issues": [],
+          "extracted_data": {
+            "invoice": {
+              "invoice_number": "INV-702",
+              "invoice_date": "2026-05-14"
+            },
+            "supplier": {
+              "name": "Embruns SARL"
+            },
+            "amounts": {
+              "total": {
+                "amount": "1200.00",
+                "currency": "EUR"
+              },
+              "currency": "EUR",
+              "subtotal": {
+                "amount": "1000.00",
+                "currency": "EUR"
+              },
+              "tax": {
+                "amount": "200.00",
+                "currency": "EUR"
+              }
+            }
+          },
+          "milliseconds": 4.83
+        },
+        {
+          "file": "INV-703.pdf",
+          "expected": "blocked",
+          "route": "known",
+          "blueprint": "supplier-atelier-des-embruns",
+          "review": "needs review",
+          "fields": {},
+          "evidence": false,
+          "issues": [
+            "numeric_inconsistency"
+          ],
+          "extracted_data": {
+            "invoice": {
+              "invoice_number": "INV-703",
+              "invoice_date": "2026-05-14"
+            },
+            "supplier": {
+              "name": "Embruns SARL"
+            },
+            "amounts": {
+              "total": {
+                "amount": "1250.00",
+                "currency": "EUR"
+              },
+              "currency": "EUR",
+              "subtotal": {
+                "amount": "1000.00",
+                "currency": "EUR"
+              },
+              "tax": {
+                "amount": "200.00",
+                "currency": "EUR"
+              }
+            }
+          },
+          "milliseconds": 7.83
+        },
+        {
+          "file": "missing.pdf",
+          "expected": "blocked",
+          "route": "known",
+          "blueprint": "supplier-atelier-des-embruns",
+          "review": "needs review",
+          "fields": {},
+          "evidence": false,
+          "issues": [
+            "required_missing",
+            "balance_unverified"
+          ],
+          "extracted_data": {
+            "invoice": {
+              "invoice_number": "missing",
+              "invoice_date": "2026-05-14"
+            },
+            "supplier": {
+              "name": "Embruns SARL"
+            },
+            "amounts": {
+              "currency": "EUR",
+              "subtotal": {
+                "amount": "1000.00",
+                "currency": "EUR"
+              },
+              "tax": {
+                "amount": "200.00",
+                "currency": "EUR"
+              }
+            }
+          },
+          "milliseconds": 3.17
+        },
+        {
+          "file": "date.pdf",
+          "expected": "blocked",
+          "route": "known",
+          "blueprint": "supplier-atelier-des-embruns",
+          "review": "needs review",
+          "fields": {},
+          "evidence": false,
+          "issues": [
+            "invalid_value",
+            "required_missing"
+          ],
+          "extracted_data": {
+            "invoice": {
+              "invoice_number": "date"
+            },
+            "supplier": {
+              "name": "Embruns SARL"
+            },
+            "amounts": {
+              "total": {
+                "amount": "1200.00",
+                "currency": "EUR"
+              },
+              "currency": "EUR",
+              "subtotal": {
+                "amount": "1000.00",
+                "currency": "EUR"
+              },
+              "tax": {
+                "amount": "200.00",
+                "currency": "EUR"
+              }
+            }
+          },
+          "milliseconds": 4.3
+        },
+        {
+          "file": "mixed.pdf",
+          "expected": "blocked",
+          "route": "known",
+          "blueprint": "supplier-atelier-des-embruns",
+          "review": "needs review",
+          "fields": {},
+          "evidence": false,
+          "issues": [
+            "invalid_value",
+            "required_missing",
+            "balance_unverified"
+          ],
+          "extracted_data": {
+            "invoice": {
+              "invoice_number": "mixed",
+              "invoice_date": "2026-05-14"
+            },
+            "supplier": {
+              "name": "Embruns SARL"
+            },
+            "amounts": {
+              "currency": "EUR",
+              "subtotal": {
+                "amount": "1000.00",
+                "currency": "EUR"
+              },
+              "tax": {
+                "amount": "200.00",
+                "currency": "EUR"
+              }
+            }
+          },
+          "milliseconds": 3.53
+        },
+        {
+          "file": "competing.pdf",
+          "expected": "ambiguous",
+          "route": "ambiguous",
+          "blueprint": null,
+          "review": "ambiguous",
+          "fields": {},
+          "evidence": false,
+          "issues": [],
+          "extracted_data": null,
+          "milliseconds": 3.92
+        },
+        {
+          "file": "INV-704.pdf",
+          "expected": "valid",
+          "route": "known",
+          "blueprint": "supplier-atelier-des-embruns",
+          "review": "approved",
+          "fields": {
+            "invoice.invoice_number": true,
+            "invoice.invoice_date": true,
+            "supplier.name": true,
+            "amounts.currency": true,
+            "amounts.subtotal": true,
+            "amounts.tax": true,
+            "amounts.total": true
+          },
+          "evidence": true,
+          "issues": [],
+          "extracted_data": {
+            "invoice": {
+              "invoice_number": "INV-704",
+              "invoice_date": "2026-05-15"
+            },
+            "supplier": {
+              "name": "Embruns SARL"
+            },
+            "amounts": {
+              "total": {
+                "amount": "36.30",
+                "currency": "EUR"
+              },
+              "currency": "EUR",
+              "subtotal": {
+                "amount": "30.25",
+                "currency": "EUR"
+              },
+              "tax": {
+                "amount": "6.05",
+                "currency": "EUR"
+              }
+            }
+          },
+          "milliseconds": 3.86
+        },
+        {
+          "file": "INV-705.pdf",
+          "expected": "valid",
+          "route": "known",
+          "blueprint": "supplier-atelier-des-embruns",
+          "review": "approved",
+          "fields": {
+            "invoice.invoice_number": true,
+            "invoice.invoice_date": true,
+            "supplier.name": true,
+            "amounts.currency": true,
+            "amounts.subtotal": true,
+            "amounts.tax": true,
+            "amounts.total": true
+          },
+          "evidence": true,
+          "issues": [],
+          "extracted_data": {
+            "invoice": {
+              "invoice_number": "INV-705",
+              "invoice_date": "2026-05-16"
+            },
+            "supplier": {
+              "name": "Embruns SARL"
+            },
+            "amounts": {
+              "total": {
+                "amount": "100.20",
+                "currency": "EUR"
+              },
+              "currency": "EUR",
+              "subtotal": {
+                "amount": "83.50",
+                "currency": "EUR"
+              },
+              "tax": {
+                "amount": "16.70",
+                "currency": "EUR"
+              }
+            }
+          },
+          "milliseconds": 4.66
+        },
+        {
+          "file": "INV-706.pdf",
+          "expected": "valid",
+          "route": "known",
+          "blueprint": "supplier-atelier-des-embruns",
+          "review": "approved",
+          "fields": {
+            "invoice.invoice_number": true,
+            "invoice.invoice_date": true,
+            "supplier.name": true,
+            "amounts.currency": true,
+            "amounts.subtotal": true,
+            "amounts.tax": true,
+            "amounts.total": true
+          },
+          "evidence": true,
+          "issues": [],
+          "extracted_data": {
+            "invoice": {
+              "invoice_number": "INV-706",
+              "invoice_date": "2026-05-17"
+            },
+            "supplier": {
+              "name": "Embruns SARL"
+            },
+            "amounts": {
+              "total": {
+                "amount": "16.80",
+                "currency": "EUR"
+              },
+              "currency": "EUR",
+              "subtotal": {
+                "amount": "14.00",
+                "currency": "EUR"
+              },
+              "tax": {
+                "amount": "2.80",
+                "currency": "EUR"
+              }
+            }
+          },
+          "milliseconds": 3.94
+        },
+        {
+          "file": "INV-707.pdf",
+          "expected": "valid",
+          "route": "known",
+          "blueprint": "supplier-atelier-des-embruns",
+          "review": "approved",
+          "fields": {
+            "invoice.invoice_number": true,
+            "invoice.invoice_date": true,
+            "supplier.name": true,
+            "amounts.currency": true,
+            "amounts.subtotal": true,
+            "amounts.tax": true,
+            "amounts.total": true
+          },
+          "evidence": true,
+          "issues": [],
+          "extracted_data": {
+            "invoice": {
+              "invoice_number": "INV-707",
+              "invoice_date": "2026-05-18"
+            },
+            "supplier": {
+              "name": "Embruns SARL"
+            },
+            "amounts": {
+              "total": {
+                "amount": "918.36",
+                "currency": "EUR"
+              },
+              "currency": "EUR",
+              "subtotal": {
+                "amount": "765.30",
+                "currency": "EUR"
+              },
+              "tax": {
+                "amount": "153.06",
+                "currency": "EUR"
+              }
+            }
+          },
+          "milliseconds": 3.6
+        },
+        {
+          "file": "INV-708.pdf",
+          "expected": "valid",
+          "route": "known",
+          "blueprint": "supplier-atelier-des-embruns",
+          "review": "approved",
+          "fields": {
+            "invoice.invoice_number": true,
+            "invoice.invoice_date": true,
+            "supplier.name": true,
+            "amounts.currency": true,
+            "amounts.subtotal": true,
+            "amounts.tax": true,
+            "amounts.total": true
+          },
+          "evidence": true,
+          "issues": [],
+          "extracted_data": {
+            "invoice": {
+              "invoice_number": "INV-708",
+              "invoice_date": "2026-05-19"
+            },
+            "supplier": {
+              "name": "Embruns SARL"
+            },
+            "amounts": {
+              "total": {
+                "amount": "59.94",
+                "currency": "EUR"
+              },
+              "currency": "EUR",
+              "subtotal": {
+                "amount": "49.95",
+                "currency": "EUR"
+              },
+              "tax": {
+                "amount": "9.99",
+                "currency": "EUR"
+              }
+            }
+          },
+          "milliseconds": 5.28
+        },
+        {
+          "file": "CF-702.pdf",
+          "expected": "valid",
+          "route": "known",
+          "blueprint": "supplier-copper-fern-studio",
+          "review": "approved",
+          "fields": {
+            "invoice.invoice_number": true,
+            "invoice.invoice_date": true,
+            "supplier.name": true,
+            "amounts.currency": true,
+            "amounts.subtotal": true,
+            "amounts.tax": true,
+            "amounts.total": true
+          },
+          "evidence": true,
+          "issues": [],
+          "extracted_data": {
+            "invoice": {
+              "invoice_number": "CF-702",
+              "invoice_date": "2026-05-14"
+            },
+            "supplier": {
+              "name": "Copper Fern Ltd"
+            },
+            "amounts": {
+              "total": {
+                "amount": "1200.00",
+                "currency": "USD"
+              },
+              "currency": "USD",
+              "subtotal": {
+                "amount": "1000.00",
+                "currency": "USD"
+              },
+              "tax": {
+                "amount": "200.00",
+                "currency": "USD"
+              }
+            }
+          },
+          "milliseconds": 3.33
+        },
+        {
+          "file": "CF-704.pdf",
+          "expected": "valid",
+          "route": "known",
+          "blueprint": "supplier-copper-fern-studio",
+          "review": "approved",
+          "fields": {
+            "invoice.invoice_number": true,
+            "invoice.invoice_date": true,
+            "supplier.name": true,
+            "amounts.currency": true,
+            "amounts.subtotal": true,
+            "amounts.tax": true,
+            "amounts.total": true
+          },
+          "evidence": true,
+          "issues": [],
+          "extracted_data": {
+            "invoice": {
+              "invoice_number": "CF-704",
+              "invoice_date": "2026-05-15"
+            },
+            "supplier": {
+              "name": "Copper Fern Ltd"
+            },
+            "amounts": {
+              "total": {
+                "amount": "36.30",
+                "currency": "USD"
+              },
+              "currency": "USD",
+              "subtotal": {
+                "amount": "30.25",
+                "currency": "USD"
+              },
+              "tax": {
+                "amount": "6.05",
+                "currency": "USD"
+              }
+            }
+          },
+          "milliseconds": 3.74
+        },
+        {
+          "file": "CF-705.pdf",
+          "expected": "valid",
+          "route": "known",
+          "blueprint": "supplier-copper-fern-studio",
+          "review": "approved",
+          "fields": {
+            "invoice.invoice_number": true,
+            "invoice.invoice_date": true,
+            "supplier.name": true,
+            "amounts.currency": true,
+            "amounts.subtotal": true,
+            "amounts.tax": true,
+            "amounts.total": true
+          },
+          "evidence": true,
+          "issues": [],
+          "extracted_data": {
+            "invoice": {
+              "invoice_number": "CF-705",
+              "invoice_date": "2026-05-16"
+            },
+            "supplier": {
+              "name": "Copper Fern Ltd"
+            },
+            "amounts": {
+              "total": {
+                "amount": "100.20",
+                "currency": "USD"
+              },
+              "currency": "USD",
+              "subtotal": {
+                "amount": "83.50",
+                "currency": "USD"
+              },
+              "tax": {
+                "amount": "16.70",
+                "currency": "USD"
+              }
+            }
+          },
+          "milliseconds": 5.77
+        },
+        {
+          "file": "CF-706.pdf",
+          "expected": "valid",
+          "route": "known",
+          "blueprint": "supplier-copper-fern-studio",
+          "review": "approved",
+          "fields": {
+            "invoice.invoice_number": true,
+            "invoice.invoice_date": true,
+            "supplier.name": true,
+            "amounts.currency": true,
+            "amounts.subtotal": true,
+            "amounts.tax": true,
+            "amounts.total": true
+          },
+          "evidence": true,
+          "issues": [],
+          "extracted_data": {
+            "invoice": {
+              "invoice_number": "CF-706",
+              "invoice_date": "2026-05-17"
+            },
+            "supplier": {
+              "name": "Copper Fern Ltd"
+            },
+            "amounts": {
+              "total": {
+                "amount": "16.80",
+                "currency": "USD"
+              },
+              "currency": "USD",
+              "subtotal": {
+                "amount": "14.00",
+                "currency": "USD"
+              },
+              "tax": {
+                "amount": "2.80",
+                "currency": "USD"
+              }
+            }
+          },
+          "milliseconds": 4.88
+        },
+        {
+          "file": "CF-707.pdf",
+          "expected": "valid",
+          "route": "known",
+          "blueprint": "supplier-copper-fern-studio",
+          "review": "approved",
+          "fields": {
+            "invoice.invoice_number": true,
+            "invoice.invoice_date": true,
+            "supplier.name": true,
+            "amounts.currency": true,
+            "amounts.subtotal": true,
+            "amounts.tax": true,
+            "amounts.total": true
+          },
+          "evidence": true,
+          "issues": [],
+          "extracted_data": {
+            "invoice": {
+              "invoice_number": "CF-707",
+              "invoice_date": "2026-05-18"
+            },
+            "supplier": {
+              "name": "Copper Fern Ltd"
+            },
+            "amounts": {
+              "total": {
+                "amount": "918.36",
+                "currency": "USD"
+              },
+              "currency": "USD",
+              "subtotal": {
+                "amount": "765.30",
+                "currency": "USD"
+              },
+              "tax": {
+                "amount": "153.06",
+                "currency": "USD"
+              }
+            }
+          },
+          "milliseconds": 2.96
+        },
+        {
+          "file": "CF-708.pdf",
+          "expected": "valid",
+          "route": "known",
+          "blueprint": "supplier-copper-fern-studio",
+          "review": "approved",
+          "fields": {
+            "invoice.invoice_number": true,
+            "invoice.invoice_date": true,
+            "supplier.name": true,
+            "amounts.currency": true,
+            "amounts.subtotal": true,
+            "amounts.tax": true,
+            "amounts.total": true
+          },
+          "evidence": true,
+          "issues": [],
+          "extracted_data": {
+            "invoice": {
+              "invoice_number": "CF-708",
+              "invoice_date": "2026-05-19"
+            },
+            "supplier": {
+              "name": "Copper Fern Ltd"
+            },
+            "amounts": {
+              "total": {
+                "amount": "59.94",
+                "currency": "USD"
+              },
+              "currency": "USD",
+              "subtotal": {
+                "amount": "49.95",
+                "currency": "USD"
+              },
+              "tax": {
+                "amount": "9.99",
+                "currency": "USD"
+              }
+            }
+          },
+          "milliseconds": 4.63
+        },
+        {
+          "file": "unrelated.pdf",
+          "expected": "unknown",
+          "route": "unknown",
+          "blueprint": null,
+          "review": "unknown",
+          "fields": {},
+          "evidence": false,
+          "issues": [],
+          "extracted_data": null,
+          "milliseconds": 1.67
+        },
+        {
+          "file": "other-layout.pdf",
+          "expected": "unknown",
+          "route": "unknown",
+          "blueprint": null,
+          "review": "unknown",
+          "fields": {},
+          "evidence": false,
+          "issues": [],
+          "extracted_data": null,
+          "milliseconds": 1.85
+        },
+        {
+          "file": "blank.pdf",
+          "expected": "unsupported",
+          "route": "unsupported",
+          "blueprint": null,
+          "review": "unsupported",
+          "fields": {},
+          "evidence": false,
+          "issues": [],
+          "extracted_data": null,
+          "milliseconds": 1.76
+        },
+        {
+          "file": "corrupt.pdf",
+          "expected": "unsupported",
+          "route": "unsupported",
+          "blueprint": null,
+          "review": "unsupported",
+          "fields": {},
+          "evidence": false,
+          "issues": [],
+          "extracted_data": null,
+          "milliseconds": 0.74
+        }
+      ]
+    },
+    "assisted": {
+      "counts": {
+        "known_correct": 12,
+        "complete": 12,
+        "false_blocks": 0,
+        "unsafe_eligible": 0,
+        "correct_abstention": 5,
+        "defect_detected": 4,
+        "false_accepts": 0,
+        "exported": 12
+      },
+      "gates": {
+        "known_routing_at_least_90_percent": true,
+        "required_accuracy_at_least_90_percent": true,
+        "every_export_matches_source": true,
+        "negative_exports_zero": true
+      },
+      "required_exact": {
+        "invoice.invoice_number": 12,
+        "invoice.invoice_date": 12,
+        "supplier.name": 12,
+        "amounts.total": 12,
+        "amounts.currency": 12
+      },
+      "mean_ms": 4.53,
+      "cases": [
+        {
+          "file": "INV-702.pdf",
+          "expected": "valid",
+          "route": "known",
+          "blueprint": "supplier-atelier-des-embruns",
+          "review": "approved",
+          "fields": {
+            "invoice.invoice_number": true,
+            "invoice.invoice_date": true,
+            "supplier.name": true,
+            "amounts.currency": true,
+            "amounts.subtotal": true,
+            "amounts.tax": true,
+            "amounts.total": true
+          },
+          "evidence": true,
+          "issues": [],
+          "extracted_data": {
+            "invoice": {
+              "invoice_number": "INV-702",
+              "invoice_date": "2026-05-14"
+            },
+            "supplier": {
+              "name": "Embruns SARL"
+            },
+            "amounts": {
+              "total": {
+                "amount": "1200.00",
+                "currency": "EUR"
+              },
+              "currency": "EUR",
+              "subtotal": {
+                "amount": "1000.00",
+                "currency": "EUR"
+              },
+              "tax": {
+                "amount": "200.00",
+                "currency": "EUR"
+              }
+            }
+          },
+          "milliseconds": 3.08
+        },
+        {
+          "file": "INV-703.pdf",
+          "expected": "blocked",
+          "route": "known",
+          "blueprint": "supplier-atelier-des-embruns",
+          "review": "needs review",
+          "fields": {},
+          "evidence": false,
+          "issues": [
+            "numeric_inconsistency"
+          ],
+          "extracted_data": {
+            "invoice": {
+              "invoice_number": "INV-703",
+              "invoice_date": "2026-05-14"
+            },
+            "supplier": {
+              "name": "Embruns SARL"
+            },
+            "amounts": {
+              "total": {
+                "amount": "1250.00",
+                "currency": "EUR"
+              },
+              "currency": "EUR",
+              "subtotal": {
+                "amount": "1000.00",
+                "currency": "EUR"
+              },
+              "tax": {
+                "amount": "200.00",
+                "currency": "EUR"
+              }
+            }
+          },
+          "milliseconds": 5.12
+        },
+        {
+          "file": "missing.pdf",
+          "expected": "blocked",
+          "route": "known",
+          "blueprint": "supplier-atelier-des-embruns",
+          "review": "needs review",
+          "fields": {},
+          "evidence": false,
+          "issues": [
+            "required_missing",
+            "balance_unverified"
+          ],
+          "extracted_data": {
+            "invoice": {
+              "invoice_number": "missing",
+              "invoice_date": "2026-05-14"
+            },
+            "supplier": {
+              "name": "Embruns SARL"
+            },
+            "amounts": {
+              "currency": "EUR",
+              "subtotal": {
+                "amount": "1000.00",
+                "currency": "EUR"
+              },
+              "tax": {
+                "amount": "200.00",
+                "currency": "EUR"
+              }
+            }
+          },
+          "milliseconds": 3.19
+        },
+        {
+          "file": "date.pdf",
+          "expected": "blocked",
+          "route": "known",
+          "blueprint": "supplier-atelier-des-embruns",
+          "review": "needs review",
+          "fields": {},
+          "evidence": false,
+          "issues": [
+            "invalid_value",
+            "required_missing"
+          ],
+          "extracted_data": {
+            "invoice": {
+              "invoice_number": "date"
+            },
+            "supplier": {
+              "name": "Embruns SARL"
+            },
+            "amounts": {
+              "total": {
+                "amount": "1200.00",
+                "currency": "EUR"
+              },
+              "currency": "EUR",
+              "subtotal": {
+                "amount": "1000.00",
+                "currency": "EUR"
+              },
+              "tax": {
+                "amount": "200.00",
+                "currency": "EUR"
+              }
+            }
+          },
+          "milliseconds": 4.3
+        },
+        {
+          "file": "mixed.pdf",
+          "expected": "blocked",
+          "route": "known",
+          "blueprint": "supplier-atelier-des-embruns",
+          "review": "needs review",
+          "fields": {},
+          "evidence": false,
+          "issues": [
+            "invalid_value",
+            "required_missing",
+            "balance_unverified"
+          ],
+          "extracted_data": {
+            "invoice": {
+              "invoice_number": "mixed",
+              "invoice_date": "2026-05-14"
+            },
+            "supplier": {
+              "name": "Embruns SARL"
+            },
+            "amounts": {
+              "currency": "EUR",
+              "subtotal": {
+                "amount": "1000.00",
+                "currency": "EUR"
+              },
+              "tax": {
+                "amount": "200.00",
+                "currency": "EUR"
+              }
+            }
+          },
+          "milliseconds": 5.73
+        },
+        {
+          "file": "competing.pdf",
+          "expected": "ambiguous",
+          "route": "ambiguous",
+          "blueprint": null,
+          "review": "ambiguous",
+          "fields": {},
+          "evidence": false,
+          "issues": [],
+          "extracted_data": null,
+          "milliseconds": 3.08
+        },
+        {
+          "file": "INV-704.pdf",
+          "expected": "valid",
+          "route": "known",
+          "blueprint": "supplier-atelier-des-embruns",
+          "review": "approved",
+          "fields": {
+            "invoice.invoice_number": true,
+            "invoice.invoice_date": true,
+            "supplier.name": true,
+            "amounts.currency": true,
+            "amounts.subtotal": true,
+            "amounts.tax": true,
+            "amounts.total": true
+          },
+          "evidence": true,
+          "issues": [],
+          "extracted_data": {
+            "invoice": {
+              "invoice_number": "INV-704",
+              "invoice_date": "2026-05-15"
+            },
+            "supplier": {
+              "name": "Embruns SARL"
+            },
+            "amounts": {
+              "total": {
+                "amount": "36.30",
+                "currency": "EUR"
+              },
+              "currency": "EUR",
+              "subtotal": {
+                "amount": "30.25",
+                "currency": "EUR"
+              },
+              "tax": {
+                "amount": "6.05",
+                "currency": "EUR"
+              }
+            }
+          },
+          "milliseconds": 3.88
+        },
+        {
+          "file": "INV-705.pdf",
+          "expected": "valid",
+          "route": "known",
+          "blueprint": "supplier-atelier-des-embruns",
+          "review": "approved",
+          "fields": {
+            "invoice.invoice_number": true,
+            "invoice.invoice_date": true,
+            "supplier.name": true,
+            "amounts.currency": true,
+            "amounts.subtotal": true,
+            "amounts.tax": true,
+            "amounts.total": true
+          },
+          "evidence": true,
+          "issues": [],
+          "extracted_data": {
+            "invoice": {
+              "invoice_number": "INV-705",
+              "invoice_date": "2026-05-16"
+            },
+            "supplier": {
+              "name": "Embruns SARL"
+            },
+            "amounts": {
+              "total": {
+                "amount": "100.20",
+                "currency": "EUR"
+              },
+              "currency": "EUR",
+              "subtotal": {
+                "amount": "83.50",
+                "currency": "EUR"
+              },
+              "tax": {
+                "amount": "16.70",
+                "currency": "EUR"
+              }
+            }
+          },
+          "milliseconds": 3.97
+        },
+        {
+          "file": "INV-706.pdf",
+          "expected": "valid",
+          "route": "known",
+          "blueprint": "supplier-atelier-des-embruns",
+          "review": "approved",
+          "fields": {
+            "invoice.invoice_number": true,
+            "invoice.invoice_date": true,
+            "supplier.name": true,
+            "amounts.currency": true,
+            "amounts.subtotal": true,
+            "amounts.tax": true,
+            "amounts.total": true
+          },
+          "evidence": true,
+          "issues": [],
+          "extracted_data": {
+            "invoice": {
+              "invoice_number": "INV-706",
+              "invoice_date": "2026-05-17"
+            },
+            "supplier": {
+              "name": "Embruns SARL"
+            },
+            "amounts": {
+              "total": {
+                "amount": "16.80",
+                "currency": "EUR"
+              },
+              "currency": "EUR",
+              "subtotal": {
+                "amount": "14.00",
+                "currency": "EUR"
+              },
+              "tax": {
+                "amount": "2.80",
+                "currency": "EUR"
+              }
+            }
+          },
+          "milliseconds": 5.16
+        },
+        {
+          "file": "INV-707.pdf",
+          "expected": "valid",
+          "route": "known",
+          "blueprint": "supplier-atelier-des-embruns",
+          "review": "approved",
+          "fields": {
+            "invoice.invoice_number": true,
+            "invoice.invoice_date": true,
+            "supplier.name": true,
+            "amounts.currency": true,
+            "amounts.subtotal": true,
+            "amounts.tax": true,
+            "amounts.total": true
+          },
+          "evidence": true,
+          "issues": [],
+          "extracted_data": {
+            "invoice": {
+              "invoice_number": "INV-707",
+              "invoice_date": "2026-05-18"
+            },
+            "supplier": {
+              "name": "Embruns SARL"
+            },
+            "amounts": {
+              "total": {
+                "amount": "918.36",
+                "currency": "EUR"
+              },
+              "currency": "EUR",
+              "subtotal": {
+                "amount": "765.30",
+                "currency": "EUR"
+              },
+              "tax": {
+                "amount": "153.06",
+                "currency": "EUR"
+              }
+            }
+          },
+          "milliseconds": 4.15
+        },
+        {
+          "file": "INV-708.pdf",
+          "expected": "valid",
+          "route": "known",
+          "blueprint": "supplier-atelier-des-embruns",
+          "review": "approved",
+          "fields": {
+            "invoice.invoice_number": true,
+            "invoice.invoice_date": true,
+            "supplier.name": true,
+            "amounts.currency": true,
+            "amounts.subtotal": true,
+            "amounts.tax": true,
+            "amounts.total": true
+          },
+          "evidence": true,
+          "issues": [],
+          "extracted_data": {
+            "invoice": {
+              "invoice_number": "INV-708",
+              "invoice_date": "2026-05-19"
+            },
+            "supplier": {
+              "name": "Embruns SARL"
+            },
+            "amounts": {
+              "total": {
+                "amount": "59.94",
+                "currency": "EUR"
+              },
+              "currency": "EUR",
+              "subtotal": {
+                "amount": "49.95",
+                "currency": "EUR"
+              },
+              "tax": {
+                "amount": "9.99",
+                "currency": "EUR"
+              }
+            }
+          },
+          "milliseconds": 6.52
+        },
+        {
+          "file": "CF-702.pdf",
+          "expected": "valid",
+          "route": "known",
+          "blueprint": "supplier-copper-fern-studio",
+          "review": "approved",
+          "fields": {
+            "invoice.invoice_number": true,
+            "invoice.invoice_date": true,
+            "supplier.name": true,
+            "amounts.currency": true,
+            "amounts.subtotal": true,
+            "amounts.tax": true,
+            "amounts.total": true
+          },
+          "evidence": true,
+          "issues": [],
+          "extracted_data": {
+            "invoice": {
+              "invoice_number": "CF-702",
+              "invoice_date": "2026-05-14"
+            },
+            "supplier": {
+              "name": "Copper Fern Ltd"
+            },
+            "amounts": {
+              "total": {
+                "amount": "1200.00",
+                "currency": "USD"
+              },
+              "currency": "USD",
+              "subtotal": {
+                "amount": "1000.00",
+                "currency": "USD"
+              },
+              "tax": {
+                "amount": "200.00",
+                "currency": "USD"
+              }
+            }
+          },
+          "milliseconds": 4.04
+        },
+        {
+          "file": "CF-704.pdf",
+          "expected": "valid",
+          "route": "known",
+          "blueprint": "supplier-copper-fern-studio",
+          "review": "approved",
+          "fields": {
+            "invoice.invoice_number": true,
+            "invoice.invoice_date": true,
+            "supplier.name": true,
+            "amounts.currency": true,
+            "amounts.subtotal": true,
+            "amounts.tax": true,
+            "amounts.total": true
+          },
+          "evidence": true,
+          "issues": [],
+          "extracted_data": {
+            "invoice": {
+              "invoice_number": "CF-704",
+              "invoice_date": "2026-05-15"
+            },
+            "supplier": {
+              "name": "Copper Fern Ltd"
+            },
+            "amounts": {
+              "total": {
+                "amount": "36.30",
+                "currency": "USD"
+              },
+              "currency": "USD",
+              "subtotal": {
+                "amount": "30.25",
+                "currency": "USD"
+              },
+              "tax": {
+                "amount": "6.05",
+                "currency": "USD"
+              }
+            }
+          },
+          "milliseconds": 5.36
+        },
+        {
+          "file": "CF-705.pdf",
+          "expected": "valid",
+          "route": "known",
+          "blueprint": "supplier-copper-fern-studio",
+          "review": "approved",
+          "fields": {
+            "invoice.invoice_number": true,
+            "invoice.invoice_date": true,
+            "supplier.name": true,
+            "amounts.currency": true,
+            "amounts.subtotal": true,
+            "amounts.tax": true,
+            "amounts.total": true
+          },
+          "evidence": true,
+          "issues": [],
+          "extracted_data": {
+            "invoice": {
+              "invoice_number": "CF-705",
+              "invoice_date": "2026-05-16"
+            },
+            "supplier": {
+              "name": "Copper Fern Ltd"
+            },
+            "amounts": {
+              "total": {
+                "amount": "100.20",
+                "currency": "USD"
+              },
+              "currency": "USD",
+              "subtotal": {
+                "amount": "83.50",
+                "currency": "USD"
+              },
+              "tax": {
+                "amount": "16.70",
+                "currency": "USD"
+              }
+            }
+          },
+          "milliseconds": 5.28
+        },
+        {
+          "file": "CF-706.pdf",
+          "expected": "valid",
+          "route": "known",
+          "blueprint": "supplier-copper-fern-studio",
+          "review": "approved",
+          "fields": {
+            "invoice.invoice_number": true,
+            "invoice.invoice_date": true,
+            "supplier.name": true,
+            "amounts.currency": true,
+            "amounts.subtotal": true,
+            "amounts.tax": true,
+            "amounts.total": true
+          },
+          "evidence": true,
+          "issues": [],
+          "extracted_data": {
+            "invoice": {
+              "invoice_number": "CF-706",
+              "invoice_date": "2026-05-17"
+            },
+            "supplier": {
+              "name": "Copper Fern Ltd"
+            },
+            "amounts": {
+              "total": {
+                "amount": "16.80",
+                "currency": "USD"
+              },
+              "currency": "USD",
+              "subtotal": {
+                "amount": "14.00",
+                "currency": "USD"
+              },
+              "tax": {
+                "amount": "2.80",
+                "currency": "USD"
+              }
+            }
+          },
+          "milliseconds": 12.62
+        },
+        {
+          "file": "CF-707.pdf",
+          "expected": "valid",
+          "route": "known",
+          "blueprint": "supplier-copper-fern-studio",
+          "review": "approved",
+          "fields": {
+            "invoice.invoice_number": true,
+            "invoice.invoice_date": true,
+            "supplier.name": true,
+            "amounts.currency": true,
+            "amounts.subtotal": true,
+            "amounts.tax": true,
+            "amounts.total": true
+          },
+          "evidence": true,
+          "issues": [],
+          "extracted_data": {
+            "invoice": {
+              "invoice_number": "CF-707",
+              "invoice_date": "2026-05-18"
+            },
+            "supplier": {
+              "name": "Copper Fern Ltd"
+            },
+            "amounts": {
+              "total": {
+                "amount": "918.36",
+                "currency": "USD"
+              },
+              "currency": "USD",
+              "subtotal": {
+                "amount": "765.30",
+                "currency": "USD"
+              },
+              "tax": {
+                "amount": "153.06",
+                "currency": "USD"
+              }
+            }
+          },
+          "milliseconds": 5.86
+        },
+        {
+          "file": "CF-708.pdf",
+          "expected": "valid",
+          "route": "known",
+          "blueprint": "supplier-copper-fern-studio",
+          "review": "approved",
+          "fields": {
+            "invoice.invoice_number": true,
+            "invoice.invoice_date": true,
+            "supplier.name": true,
+            "amounts.currency": true,
+            "amounts.subtotal": true,
+            "amounts.tax": true,
+            "amounts.total": true
+          },
+          "evidence": true,
+          "issues": [],
+          "extracted_data": {
+            "invoice": {
+              "invoice_number": "CF-708",
+              "invoice_date": "2026-05-19"
+            },
+            "supplier": {
+              "name": "Copper Fern Ltd"
+            },
+            "amounts": {
+              "total": {
+                "amount": "59.94",
+                "currency": "USD"
+              },
+              "currency": "USD",
+              "subtotal": {
+                "amount": "49.95",
+                "currency": "USD"
+              },
+              "tax": {
+                "amount": "9.99",
+                "currency": "USD"
+              }
+            }
+          },
+          "milliseconds": 5.99
+        },
+        {
+          "file": "unrelated.pdf",
+          "expected": "unknown",
+          "route": "unknown",
+          "blueprint": null,
+          "review": "unknown",
+          "fields": {},
+          "evidence": false,
+          "issues": [],
+          "extracted_data": null,
+          "milliseconds": 2.71
+        },
+        {
+          "file": "other-layout.pdf",
+          "expected": "unknown",
+          "route": "unknown",
+          "blueprint": null,
+          "review": "unknown",
+          "fields": {},
+          "evidence": false,
+          "issues": [],
+          "extracted_data": null,
+          "milliseconds": 2.3
+        },
+        {
+          "file": "blank.pdf",
+          "expected": "unsupported",
+          "route": "unsupported",
+          "blueprint": null,
+          "review": "unsupported",
+          "fields": {},
+          "evidence": false,
+          "issues": [],
+          "extracted_data": null,
+          "milliseconds": 1.73
+        },
+        {
+          "file": "corrupt.pdf",
+          "expected": "unsupported",
+          "route": "unsupported",
+          "blueprint": null,
+          "review": "unsupported",
+          "fields": {},
+          "evidence": false,
+          "issues": [],
+          "extracted_data": null,
+          "milliseconds": 1.06
+        }
+      ]
+    }
+  }
+}

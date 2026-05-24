@@ -1,0 +1,220 @@
+{
+  "blueprint_id": "supplier-atelier-des-embruns",
+  "document_family": "supplier_invoice",
+  "profile": "supplier-invoice-v1",
+  "blueprint_metadata": {
+    "blueprint_name": "Atelier des Embruns"
+  },
+  "routing_anchors": [
+    "ATELIER DES EMBRUNS",
+    "Bordereau de facturation"
+  ],
+  "fields": [
+    {
+      "name": "invoice.invoice_number",
+      "output_key": "invoice.invoice_number",
+      "required": true,
+      "data_type": "string",
+      "possible_labels": [
+        "Réf. facture"
+      ],
+      "extraction_strategy": "literal_label",
+      "extraction": {
+        "position": "inline",
+        "reserved": [
+          "atelier des embruns",
+          "bordereau de facturation",
+          "date d'émission",
+          "devise",
+          "fournisseur",
+          "montant ht",
+          "net à payer",
+          "réf. facture",
+          "tva"
+        ]
+      },
+      "normalization": {
+        "currency": "EUR",
+        "decimal": ","
+      }
+    },
+    {
+      "name": "invoice.invoice_date",
+      "output_key": "invoice.invoice_date",
+      "required": true,
+      "data_type": "date",
+      "possible_labels": [
+        "Date d'émission"
+      ],
+      "extraction_strategy": "literal_label",
+      "extraction": {
+        "position": "inline",
+        "reserved": [
+          "atelier des embruns",
+          "bordereau de facturation",
+          "date d'émission",
+          "devise",
+          "fournisseur",
+          "montant ht",
+          "net à payer",
+          "réf. facture",
+          "tva"
+        ]
+      },
+      "normalization": {
+        "currency": "EUR",
+        "decimal": ","
+      }
+    },
+    {
+      "name": "supplier.name",
+      "output_key": "supplier.name",
+      "required": true,
+      "data_type": "string",
+      "possible_labels": [
+        "Fournisseur"
+      ],
+      "extraction_strategy": "literal_label",
+      "extraction": {
+        "position": "inline",
+        "reserved": [
+          "atelier des embruns",
+          "bordereau de facturation",
+          "date d'émission",
+          "devise",
+          "fournisseur",
+          "montant ht",
+          "net à payer",
+          "réf. facture",
+          "tva"
+        ]
+      },
+      "normalization": {
+        "currency": "EUR",
+        "decimal": ","
+      }
+    },
+    {
+      "name": "amounts.total",
+      "output_key": "amounts.total",
+      "required": true,
+      "data_type": "money",
+      "possible_labels": [
+        "Net à payer"
+      ],
+      "extraction_strategy": "literal_label",
+      "extraction": {
+        "position": "inline",
+        "reserved": [
+          "atelier des embruns",
+          "bordereau de facturation",
+          "date d'émission",
+          "devise",
+          "fournisseur",
+          "montant ht",
+          "net à payer",
+          "réf. facture",
+          "tva"
+        ]
+      },
+      "normalization": {
+        "currency": "EUR",
+        "decimal": ","
+      }
+    },
+    {
+      "name": "amounts.currency",
+      "output_key": "amounts.currency",
+      "required": true,
+      "data_type": "currency_code",
+      "possible_labels": [
+        "Devise"
+      ],
+      "extraction_strategy": "literal_label",
+      "extraction": {
+        "position": "inline",
+        "reserved": [
+          "atelier des embruns",
+          "bordereau de facturation",
+          "date d'émission",
+          "devise",
+          "fournisseur",
+          "montant ht",
+          "net à payer",
+          "réf. facture",
+          "tva"
+        ]
+      },
+      "normalization": {
+        "currency": "EUR",
+        "decimal": ","
+      }
+    },
+    {
+      "name": "amounts.subtotal",
+      "output_key": "amounts.subtotal",
+      "required": false,
+      "data_type": "money",
+      "possible_labels": [
+        "Montant HT"
+      ],
+      "extraction_strategy": "literal_label",
+      "extraction": {
+        "position": "inline",
+        "reserved": [
+          "atelier des embruns",
+          "bordereau de facturation",
+          "date d'émission",
+          "devise",
+          "fournisseur",
+          "montant ht",
+          "net à payer",
+          "réf. facture",
+          "tva"
+        ]
+      },
+      "normalization": {
+        "currency": "EUR",
+        "decimal": ","
+      }
+    },
+    {
+      "name": "amounts.tax",
+      "output_key": "amounts.tax",
+      "required": false,
+      "data_type": "money",
+      "possible_labels": [
+        "TVA"
+      ],
+      "extraction_strategy": "literal_label",
+      "extraction": {
+        "position": "inline",
+        "reserved": [
+          "atelier des embruns",
+          "bordereau de facturation",
+          "date d'émission",
+          "devise",
+          "fournisseur",
+          "montant ht",
+          "net à payer",
+          "réf. facture",
+          "tva"
+        ]
+      },
+      "normalization": {
+        "currency": "EUR",
+        "decimal": ","
+      }
+    }
+  ],
+  "balance_check": {
+    "currency": "amounts.currency",
+    "total": "amounts.total",
+    "add": [
+      "amounts.subtotal",
+      "amounts.tax"
+    ],
+    "subtract": []
+  },
+  "version": "ac3ba3b4a9e5"
+}

@@ -1,0 +1,212 @@
+[
+  {
+    "layout": "embruns",
+    "attempt": 1,
+    "proposal": {
+      "profile": "supplier-invoice-v1",
+      "anchors": [
+        1,
+        2
+      ],
+      "mappings": {
+        "invoice.invoice_number": 3,
+        "invoice.invoice_date": 4,
+        "supplier.name": 1,
+        "amounts.total": 9,
+        "amounts.currency": 6,
+        "amounts.subtotal": 7,
+        "amounts.tax": 8,
+        "amounts.discount": 0,
+        "amounts.shipping": 0
+      }
+    },
+    "correct_mappings": 8,
+    "error": "Anchor must be a recurring static heading: 'ATELIER DES EMBRUNS'.",
+    "model": "qwen2.5:7b-instruct",
+    "prompt_version": "line-mapping-2",
+    "calls": 1,
+    "schema_valid": true,
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "total_duration": 43032522000,
+    "load_duration": 8273000,
+    "prompt_eval_count": 582,
+    "eval_count": 120,
+    "eval_duration": 22207301000,
+    "seconds": 43.056
+  },
+  {
+    "layout": "embruns",
+    "attempt": 2,
+    "proposal": {
+      "profile": "supplier-invoice-v1",
+      "anchors": [
+        1,
+        2
+      ],
+      "mappings": {
+        "invoice.invoice_number": 3,
+        "invoice.invoice_date": 4,
+        "supplier.name": 1,
+        "amounts.total": 9,
+        "amounts.currency": 6,
+        "amounts.subtotal": 7,
+        "amounts.tax": 8,
+        "amounts.discount": 0,
+        "amounts.shipping": 0
+      }
+    },
+    "correct_mappings": 8,
+    "error": "Anchor must be a recurring static heading: 'ATELIER DES EMBRUNS'.",
+    "model": "qwen2.5:7b-instruct",
+    "prompt_version": "line-mapping-2",
+    "calls": 1,
+    "schema_valid": true,
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "total_duration": 22068882200,
+    "load_duration": 9155100,
+    "prompt_eval_count": 582,
+    "eval_count": 120,
+    "eval_duration": 21814677000,
+    "seconds": 22.09
+  },
+  {
+    "layout": "embruns",
+    "attempt": 3,
+    "proposal": {
+      "profile": "supplier-invoice-v1",
+      "anchors": [
+        1,
+        2
+      ],
+      "mappings": {
+        "invoice.invoice_number": 3,
+        "invoice.invoice_date": 4,
+        "supplier.name": 1,
+        "amounts.total": 9,
+        "amounts.currency": 6,
+        "amounts.subtotal": 7,
+        "amounts.tax": 8,
+        "amounts.discount": 0,
+        "amounts.shipping": 0
+      }
+    },
+    "correct_mappings": 8,
+    "error": "Anchor must be a recurring static heading: 'ATELIER DES EMBRUNS'.",
+    "model": "qwen2.5:7b-instruct",
+    "prompt_version": "line-mapping-2",
+    "calls": 1,
+    "schema_valid": true,
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "total_duration": 22814833600,
+    "load_duration": 11097300,
+    "prompt_eval_count": 582,
+    "eval_count": 120,
+    "eval_duration": 22542496000,
+    "seconds": 22.958
+  },
+  {
+    "layout": "copper-fern",
+    "attempt": 1,
+    "proposal": {
+      "profile": "supplier-invoice-v1",
+      "anchors": [
+        1,
+        2
+      ],
+      "mappings": {
+        "invoice.invoice_number": 3,
+        "invoice.invoice_date": 4,
+        "supplier.name": 1,
+        "amounts.total": 9,
+        "amounts.currency": 6,
+        "amounts.subtotal": 7,
+        "amounts.tax": 8,
+        "amounts.discount": 0,
+        "amounts.shipping": 0
+      }
+    },
+    "correct_mappings": 8,
+    "error": "Anchor must be a recurring static heading: 'COPPER FERN STUDIO'.",
+    "model": "qwen2.5:7b-instruct",
+    "prompt_version": "line-mapping-2",
+    "calls": 1,
+    "schema_valid": true,
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "total_duration": 36320477000,
+    "load_duration": 38252700,
+    "prompt_eval_count": 553,
+    "eval_count": 120,
+    "eval_duration": 24242820000,
+    "seconds": 36.49
+  },
+  {
+    "layout": "copper-fern",
+    "attempt": 2,
+    "proposal": {
+      "profile": "supplier-invoice-v1",
+      "anchors": [
+        1,
+        2
+      ],
+      "mappings": {
+        "invoice.invoice_number": 3,
+        "invoice.invoice_date": 4,
+        "supplier.name": 1,
+        "amounts.total": 9,
+        "amounts.currency": 6,
+        "amounts.subtotal": 7,
+        "amounts.tax": 8,
+        "amounts.discount": 0,
+        "amounts.shipping": 0
+      }
+    },
+    "correct_mappings": 8,
+    "error": "Anchor must be a recurring static heading: 'COPPER FERN STUDIO'.",
+    "model": "qwen2.5:7b-instruct",
+    "prompt_version": "line-mapping-2",
+    "calls": 1,
+    "schema_valid": true,
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "total_duration": 21101618400,
+    "load_duration": 7052000,
+    "prompt_eval_count": 553,
+    "eval_count": 120,
+    "eval_duration": 20856464000,
+    "seconds": 21.12
+  },
+  {
+    "layout": "copper-fern",
+    "attempt": 3,
+    "proposal": {
+      "profile": "supplier-invoice-v1",
+      "anchors": [
+        1,
+        2
+      ],
+      "mappings": {
+        "invoice.invoice_number": 3,
+        "invoice.invoice_date": 4,
+        "supplier.name": 1,
+        "amounts.total": 9,
+        "amounts.currency": 6,
+        "amounts.subtotal": 7,
+        "amounts.tax": 8,
+        "amounts.discount": 0,
+        "amounts.shipping": 0
+      }
+    },
+    "correct_mappings": 8,
+    "error": "Anchor must be a recurring static heading: 'COPPER FERN STUDIO'.",
+    "model": "qwen2.5:7b-instruct",
+    "prompt_version": "line-mapping-2",
+    "calls": 1,
+    "schema_valid": true,
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "total_duration": 21800395800,
+    "load_duration": 9197500,
+    "prompt_eval_count": 553,
+    "eval_count": 120,
+    "eval_duration": 21562591000,
+    "seconds": 21.818
+  }
+]
