@@ -1,0 +1,74 @@
+# Evaluation
+
+## Question and protocol
+
+Can a reusable, reviewed mapping route and extract invoices with new values while withholding financially defective or unsupported files from export? The owner reviewed the labels and approved the [sealed manifest](../evaluation/seal.json). A SHA-256 check covers the manifest and all 26 PDFs. [Protocol](../evaluation/PROTOCOL.md) · [Source ledger and renderer](../evaluation/build_corpus.py) · [Case manifest](../evaluation/manifest.json)
+
+Four development invoices comprise two examples from each of two fictional suppliers, Embruns in French/EUR and Copper Fern in English/USD. A fifth development PDF contains just one routing heading. The 12 valid held-out invoices have different references, dates and amounts. Nine edge PDFs cover a missing total, conflicting total, ambiguous date, conflicting currency, competing headings, unrelated text, another unknown layout, a blank page and corrupt bytes. The empty page represents textless input. The suite also exercises encrypted and partially textless PDFs. The expected ledger predates the extraction implementation. Model prompts contain only development line text and fixed profile definitions.
+
+The three original templates and their four PDFs remain regression fixtures. Nine historical normalized variants live under tests/fixtures/variants. All four actual PDFs must route to their original template. The NovaFlow variant has five independently asserted item rows, quantities, unit prices, USD line totals and a USD 5,520.75 balance. The original normalized-only tests hid two discrepancies on a fresh PDF read: the invoice identifier could become LTD and five complete item rows could be interpreted as stacked cells. Tests now check the normal PDF path for both.
+
+## Measures
+
+- **Routing** counts exact intended template identities over 12 valid documents. A known route to the wrong template earns zero.
+- **Required fields** counts five paths per valid PDF, with 60 opportunities. Dates and trimmed identifiers use string equality. Money uses a canonical currency and two-decimal amount. Every approved document must also match printed subtotal and tax.
+- **Rejection** requires the expected unknown, ambiguous or unsupported state. Each of four defective invoices must route correctly, trigger its specified issue code and remain ineligible.
+- **Export integrity** checks every approved result against the sealed fields and correct page and line for all seven printed values. The evaluation reviewer is code comparing against the ledger. It reopens the JSON and ZIP contents and compares CSV record identities. The separate browser run also reopens the downloaded CSV amount and the individually archived JSON.
+- **Runtime latency** measures PDF read, normalization, classification and extraction inside the local harness. It excludes user interaction, comparison and file export. A counter instruments the generation method during evaluation.
+
+## Reproduce
+
+```sh
+python -m pytest -q
+python -m evaluation.run
+```
+
+The second command writes outputs/evaluation/results.json and a representative approved result. The committed snapshots preserve the measured run. [Per-case results](../evaluation/results.json) · [Approved example](../examples/approved-result.json)
+
+## Measured results
+
+| Sealed evaluation | Existing catalog | Manual templates | Reviewed model templates |
+| --- | ---: | ---: | ---: |
+| Valid PDFs routed to the correct layout | 0/12 | 12/12 | 12/12 |
+| Exact required field values | 0/60 | 60/60 | 60/60 |
+| Valid PDFs with all seven printed values correct | 0/12 | 12/12 | 12/12 |
+| Expected abstention state on routing/format controls | 4/5 | 5/5 | 5/5 |
+| Defective invoices identified with the intended blocker | 0/4 | 4/4 | 4/4 |
+| Negative PDFs eligible for export | 0/9 | 0/9 | 0/9 |
+| Approved and reopened evaluation records | 0 | 12 | 12 |
+
+The original catalog classified the competing-layout control as unknown. With both new templates active it classified that same PDF as ambiguous. Both reviewed catalogs achieved 12/12 for each required path, including date, identifier and currency, and zero false blocks on valid invoices. The evaluation logged zero generation calls across all three catalogs. The exact per-document processing times and machine environment are in results.json.
+
+### Model and review measurements
+
+Windows 11, Python 3.13.7, Intel Core Ultra 5 125U, 16,605,564,928 bytes of RAM and integrated Intel graphics. Ollama reported zero VRAM use for inference. The tested Q4_K_M model is qwen2.5:7b-instruct, digest `845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e`. The pre-change suite passed 21/21. Ollama was installed for this study.
+
+| Development trial | Schema-valid drafts | Exact field selections | Ready to activate before review |
+| --- | ---: | ---: | ---: |
+| Initial prompt, three attempts per layout | 6/6 | 54/54 | 0/6 |
+| Bounded heading candidates, three attempts per layout | 6/6 | 48/54 | 0/6 |
+| Reviewed selections, one chosen draft per layout | 2/2 | 18/18 | 2/2 |
+
+Every initial draft used a supplier field/value line as a heading. The compiler rejected each. With eligible heading lines supplied to the second prompt, all six drafts selected the correct headings, then mapped supplier.name to the heading on line 1. The printed legal name is on line 5 on both layouts. The three attempts for each layout produced the same selections. We retained the first, corrected that one field per layout against the development samples, and bound each correction to the original proposal hash. The raw candidates never received approval. [Initial trial log](../evaluation/trials-initial.json) · [Second trial log](../evaluation/trials.json) · [Reviewed changes](../evaluation/reviews.json)
+
+The first model request took 64.47 seconds including cold loading. The six second-prompt trials took 43.056, 22.090, 22.958, 36.490, 21.120 and 21.818 seconds, respectively. All six were under the 60-second warm target. Only this model size was benchmarked. In the separate recorded browser run the model action took 108.41 seconds including model loading and UI latency. Activation took 124.18 seconds from the start of that scripted onboarding sequence, including inspection pauses. The run made one live model call, corrected one field, stopped its private model server, and reopened an approved batch containing INV-702 alone.
+
+The blank-form manual browser run took 18.712 seconds to activation and produced the same blueprint hash. Both measurements use a scripted reviewer with known development labels and include recording pauses. The manual-entry run and live run took place under different load conditions. Neither time represents an independent human operator. [Browser timing and export hashes](../evaluation/browser-runs.json) Mean held-out processing times in the published snapshot were 3.83 ms for the original catalog, 3.82 ms for manual templates and 4.53 ms for reviewed model templates.
+
+## Interpretation
+
+The layouts use the same field order, one page, clean text, stable printed labels and simple totals. The model can succeed on this task by identifying a small set of label lines. The trial cannot support a claim about changing field order, OCR, production document populations or general extraction accuracy. The catalog baseline measures behavior before adding the new layouts. It has no appropriate blueprint for them. Manual and assisted mappings use the same compiler, financial policies and deterministic extraction path.
+
+The browser operator and evaluation comparator are automated. The owner reviewed the sealed labels. Timed, independently observed human authoring and review were outside the collected measurements. No human time-saving or causal speedup is claimed.
+
+## Technical defense
+
+**What is reusable?** A model or reviewer selects printed label lines on development samples. The compiler stores the literal label, relative value position and normalization policy. Incoming invoice values and document filenames do not form extraction rules.
+
+**How do you detect the wrong total?** The signed balance rule uses Decimal values at named nested paths and checks currency and operand availability. INV-703 preserves its printed EUR 1,250.00, emits numeric_inconsistency against EUR 1,200.00, and stays outside the approved batch.
+
+**Why can the engine run offline?** Normalization produces page/line JSON. Classification and ExtractionEngine consume only document JSON and the activated blueprint. The live browser recorder shuts down its own model process before uploading the new valid and defective invoices.
+
+**Could a valid proposal still be wrong?** Yes. Selecting a real line with the wrong business meaning satisfies the structural schema. The compiler checks grounding, the preview checks extraction and arithmetic, and the reviewer compares the displayed source to the canonical field. The evaluation independently measures exact field values.
+
+**What does the confidence number tell an operator?** It summarizes strategy behavior and warnings. Correctness is measured separately against the source ledger. A high score cannot authorize export.

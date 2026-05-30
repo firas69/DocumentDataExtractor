@@ -1,0 +1,41 @@
+# Running and extending the extractor
+
+Start with the [quickstart](../README.md). Python imports resolve through the src-layout package installed with pip. The core install needs pypdf for normalization. Install the app extra for Streamlit and Pydantic and the dev extra for tests, corpus rendering and browser recording. The tested environment is listed in requirements-tested.txt. Install Ollama and pull the model locally for generation.
+
+```sh
+ollama pull qwen2.5:7b-instruct
+python -m streamlit run src/gui/streamlit_app.py
+```
+
+Use a running local Ollama instance at port 11434. Set DDE_OLLAMA_PORT to select another loopback port and DDE_OLLAMA_MODEL to select an installed tag. The adapter records the exact digest returned by the local tags endpoint. An absent model or failed generation leaves authoring available through manual mapping. The extraction view has no dependency on a running model. The prompt version line-mapping-2 and the closed Pydantic schema are in src/blueprint_authoring/ollama.py and profile.py. [Ollama structured output API](https://docs.ollama.com/capabilities/structured-outputs)
+
+## Walkthrough
+
+1. Classify evaluation/corpus/development/INV-701.pdf against the initial catalog.
+2. In Author blueprint upload INV-701.pdf followed by INV-700.pdf. Review the numbered text. Choose the invoice profile. Generate with the local model, create a manual mapping, or explicitly load examples/embruns.json.
+3. Enter the template name, select EUR and the comma decimal policy, and inspect the two headings and each printed label. Validate and preview both samples. Check every printed value, record the activation reason and activate.
+4. Switch to Extract documents and classify evaluation/corpus/valid/INV-702.pdf together with evaluation/corpus/edge/INV-703.pdf. Extract the known templates. Verify the good invoice against its source and approve it. The second invoice stays in needs review with an explicit arithmetic discrepancy.
+5. Download the approved batch. Reopen the JSON and inspect its source digest, blueprint hash/version and field trace. The CSV exposes extracted fields and ZIP contains individual JSON records. Export a configuration before clearing the session if you want to reuse it.
+
+Active recipes and raw uploads belong to the session. No server-side registry is loaded from user filenames. To reload a recipe, import it with representative samples, inspect the evidence and activate again. Imported recipes reference first-sample line numbers, so choose a matching representative sample or remap the lines. Legacy imports use the bounded schema in legacy.py, preview and a separate activation control. Legacy results are available as diagnostic JSON.
+
+## Verification
+
+```sh
+python -m pytest -q
+python -m evaluation.run
+python -m evaluation.trial
+python tools/browser_demo.py --out portfolio-output/smoke
+python tools/browser_demo.py --manual-entry --out portfolio-output/manual-entry
+python tools/browser_demo.py --live --out portfolio-output
+```
+
+Run the trial only with the chosen model installed. It uses the two development invoices per layout, saves each attempt to outputs/trials.json and never reads held-out documents. The evaluation replays the published proposals and explicit reviewer edits. The harness checks manifest/PDF hashes before extraction and writes per-case results. Re-running evaluation regenerates observed times, review IDs and the sample export. Rebuilding fixtures uses python -m evaluation.build_corpus. Changes to data or expected labels require a separate review and seal.
+
+The GitHub Actions workflow runs pytest and the sealed evaluation on Windows and Ubuntu with Python 3.13. The interactive browser walkthrough was exercised on Windows 11. On Windows the browser runner uses installed Edge. On Linux/macOS install Playwright Chromium with python -m playwright install chromium. For recording also install the Playwright FFmpeg binary with python -m playwright install ffmpeg. The live recorder starts a dedicated loopback model service and Streamlit subprocess, verifies downloads and stops the owned model service before processing the runtime files. Output and captures go in the gitignored portfolio-output folder. Configuration and human-review controls remain accessible in normal sessions. The scripted demonstration drives those controls as an automated operator.
+
+## Adding a layout or field
+
+For another layout with the same field meanings, author a new configuration using development PDFs. For a new field, define its canonical path, type and required status in the profile, add its financial role when applicable, and add independent ledger labels and negative tests. Keep new deterministic strategies in the generic engine, tested on normalized documents. Restrict generated rules to grounded source literals. Add new routing anchors only after checking competing templates.
+
+For a missing value inspect the normalized page and line, printed delimiter, adjacent line number and normalization options. For a blocked balance inspect each operand and its currency before reviewing the total. For an ambiguous route inspect competing templates and revise their permanent headings on development data. Use diagnostic exports to inspect legacy fallback behavior. Do not treat a field confidence score as measured accuracy.
