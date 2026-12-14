@@ -7,12 +7,13 @@ permissions:
 
 jobs:
   test:
-    name: Python 3.13 on ${{ matrix.os }}
+    name: Python 3.13 on ${{ matrix.os }} · pypdf ${{ matrix.parser }}
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
+        parser: [reference, "6.21.4"]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,6 +27,9 @@ jobs:
             requirements-tested.txt
       - name: Install application and test dependencies
         run: python -m pip install -c requirements-tested.txt -e ".[app,dev]"
+      - name: Verify the minimum supported parser
+        if: matrix.parser != 'reference'
+        run: python -m pip install "pypdf==${{ matrix.parser }}"
       - name: Run tests
         run: python -m pytest -q
       - name: Verify sealed evaluation

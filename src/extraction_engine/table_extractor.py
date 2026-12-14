@@ -45,9 +45,15 @@ class TableExtractor:
         row_lines: list[str] = []
         row_rules = table.raw.get("row_rules", {}) if isinstance(table.raw.get("row_rules"), dict) else {}
         has_split_row_pattern = bool(row_rules.get("special_row_pattern"))
+        summary_value_follows = False
         for line in lines[(header_end_index or header_index) + 1 :]:
+            skip_summary_value = summary_value_follows and self._looks_like_money_or_number(line.text)
+            summary_value_follows = False
+            if skip_summary_value:
+                continue
             if label_in_text(line.text, table.end_markers):
                 if has_split_row_pattern and label_in_text(line.text, ["subtotal", "discount", "tax", "total"]):
+                    summary_value_follows = line.text.rstrip().endswith(":")
                     continue
                 break
             if line.text.strip():
