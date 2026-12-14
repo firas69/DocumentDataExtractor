@@ -27,7 +27,7 @@ python -m pytest -q
 python -m evaluation.run
 ```
 
-The hardened suite has 64 tests. The replay writes `outputs/evaluation/results.json` and a representative approved result. Both reviewed catalogs must route all 12 valid invoices, match all 60 required values and the seven printed fields per invoice, verify all evidence positions, match all five abstention states, detect all four defects, and reopen exactly 12 correct approvals across all formats. Every catalog must keep negative exports at zero. The replay aborts before any model inference attempt. Integrity failures remain active under `python -O`.
+The hardened suite has 66 tests. The replay writes `outputs/evaluation/results.json` and a representative approved result. Both reviewed catalogs must route all 12 valid invoices, match all 60 required values and the seven printed fields per invoice, verify all evidence positions, match all five abstention states, detect all four defects, and reopen exactly 12 correct approvals across all formats. Every catalog must keep negative exports at zero. The replay aborts before any model inference attempt. Integrity failures remain active under `python -O`.
 
 The committed snapshots preserve the original measurement and model provenance. Evaluation snapshots can be generated separately from the implementation commits. A replay reports current execution times and leaves the historical measurements intact. [Per-case results](../evaluation/results.json) · [Approved example](../examples/approved-result.json)
 

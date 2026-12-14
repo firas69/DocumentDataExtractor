@@ -160,25 +160,24 @@ def show_trace(result):
 
 def extract(state):
     st.header("Extract documents")
+    # Keep classified file IDs even after record removal. The uploader can
+    # retain a file after removal or reset its state when this view is hidden.
     bindings = st.session_state.setdefault("upload_bindings", {})
-    def reconcile_uploads():
-        current_ids = {f.file_id for f in st.session_state.incoming or []}
-        for removed in list(bindings.keys() - current_ids):
-            state.remove(bindings.pop(removed))
     files = st.file_uploader("Incoming PDFs", type="pdf", accept_multiple_files=True, max_upload_size=5,
-                             key="incoming", on_change=reconcile_uploads)
-    uploads = {f.file_id: f for f in files or []}
+                             key="incoming")
+    st.caption("Classified records stay in this session. Use Remove record to delete one.")
     if st.button("Classify uploads", disabled=not files):
         if len(files) > 30:
             raise ValueError("Select at most 30 PDFs per batch.")
-        for file_id, f in uploads.items():
-            if file_id not in bindings:
-                bindings[file_id] = state.upload(f.name, f.getvalue())["id"]
+        for file in files:
+            if file.file_id not in bindings:
+                bindings[file.file_id] = state.upload(file.name, file.getvalue())["id"]
     for record in state.records.values():
         uid = record["id"]
         with st.container(border=True, key='record_'+uid):
             st.text(record["name"])
             st.write("Status", record["state"])
+            st.button("Remove record", key=uid+"remove", on_click=state.remove, args=(uid,))
             for issue in state.duplicate_issues(record):
                 st.warning(issue)
             if record.get("error"):

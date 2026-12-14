@@ -21,6 +21,8 @@ Active recipes and raw uploads belong to the session. No server-side registry is
 
 ## Review duplicates and rejected invoices
 
+Classified records, results, and approvals stay in the session when you switch views or add another batch. Use **Remove record** in an invoice panel to delete that record and any approval it holds. The upload picker only stages files for classification. To bring back a removed invoice, select the file again and classify it as a new upload. **Clear session** resets the entire workspace.
+
 An identical upload produces a warning as soon as it is classified. Retain the first copy or remove it to review the next one. Extract both versions of a possible business duplicate to compare the supplier, invoice reference and printed amounts. Remove the incorrect or superseded upload to resolve the conflict. A previously approved record becomes exportable again when its binding is still valid and the conflict is gone. An unsupported or unknown upload has routing or parser evidence in the extraction view.
 
 For an offline onboarding walkthrough, upload `INV-701.pdf` and `INV-700.pdf` from the [Embruns development corpus](../evaluation/corpus/development), then load [the Embruns mapping](../examples/embruns.json). Validate the preview, confirm the source labels and activate. In the extraction view, compare [INV-702](../evaluation/corpus/valid/INV-702.pdf) with [INV-703](../evaluation/corpus/edge/INV-703.pdf). For model-assisted onboarding use **Generate with local model** in place of the import and verify all labels and headings against the samples before activation.
