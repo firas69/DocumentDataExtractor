@@ -53,13 +53,12 @@ def sample_lines(document):
     return {line["line_number"]: line["text"].strip() for line in lines}
 
 
-def heading_candidates(samples: list[dict], sources: list[dict[int, str]]) -> dict[int, str]:
+def heading_candidates(sources: list[dict[int, str]]) -> dict[int, str]:
     """Enumerate recurring standalone text. The compiler also excludes mapped labels and values."""
     return {number: text for number, text in sources[0].items()
             if 1 <= len(text) <= 80 and text.isprintable() and ":" not in text
             and not any(c.isdigit() for c in text)
-            and all(text in source.values() for source in sources[1:])
-            and not any(text.casefold() in Path(doc["source_file"]).stem.casefold() for doc in samples)}
+            and all(text in source.values() for source in sources[1:])}
 
 
 def identifier(name: str) -> str:
@@ -100,7 +99,7 @@ def compile_config(config: Configuration, samples: list[dict]) -> dict:
         fields.append(dict(name=path, output_key=path, required=path in REQUIRED, data_type=FIELDS[path],
                            possible_labels=[label], extraction_strategy="literal_label", extraction={"position": position},
                            normalization=dict(currency=config.currency, decimal=config.decimal)))
-    eligible = set(heading_candidates(samples, sources).values())
+    eligible = set(heading_candidates(sources).values())
     for anchor in anchors:
         if anchor not in eligible or anchor.casefold() in labels | values:
             raise ValueError(f"Anchor must be a recurring static heading: {anchor!r}.")

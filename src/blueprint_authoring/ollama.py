@@ -54,7 +54,7 @@ class Ollama:
             if not match:
                 raise ModelUnavailable(f"Install the local model {self.model}.")
             event["digest"] = match["digest"]
-            headings = heading_candidates(samples, inputs)
+            headings = heading_candidates(inputs)
             if len(headings) < 2:
                 raise ValueError("Samples need at least two recurring standalone heading candidates.")
             schema = Proposal.model_json_schema(by_alias=True)
