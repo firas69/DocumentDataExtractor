@@ -12,7 +12,7 @@ from zipfile import ZipFile
 from blueprint_authoring.ollama import Ollama
 from blueprint_authoring.profile import Configuration, REQUIRED, preview
 from blueprint_authoring.workflow import Session
-from classification import load_blueprints
+from evaluation.historical_catalog import historical_catalog
 from extraction_engine.integrity import content_hash, path_value
 from normalizer import normalize_pdf_file
 
@@ -49,7 +49,7 @@ def verify_evidence(result, case, doc):
 
 
 def evaluate(arm, configs, cases, output):
-    session = Session(load_blueprints([ROOT / "test_files/blueprints"]))
+    session = Session(historical_catalog())
     ids = {}
     for lang, (cfg, origin) in configs.items():
         docs = [normalize_pdf_file(HERE / c["file"]) for c in cases if c["layout"] == lang and c["split"] == "development"]

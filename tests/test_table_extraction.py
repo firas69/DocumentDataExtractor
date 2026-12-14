@@ -73,3 +73,23 @@ def test_marker_based_table_extraction_skips_header_line():
 
     assert len(result.rows) == 1
     assert result.rows[0]["description"] == "Audit service"
+
+
+def test_five_complete_rows_stay_separate_and_reconcile_to_subtotal():
+    printed = [
+        "Binding thread 3 2.50 7.50",
+        "Cover boards 4 3.00 12.00",
+        "Leaf sets 2 8.25 16.50",
+        "Cloth strips 6 0.75 4.50",
+        "Paper guards 5 1.50 7.50",
+    ]
+    result = TableExtractor().extract_table(
+        document_from_lines(["Description Qty Price Amount", *printed, "Total 48.00"]), table()
+    )
+    assert [(r["description"], r["quantity"], r["unit_price"], r["line_total"]) for r in result.rows] == [
+        ("Binding thread", 3, 2.5, 7.5), ("Cover boards", 4, 3, 12),
+        ("Leaf sets", 2, 8.25, 16.5), ("Cloth strips", 6, 0.75, 4.5),
+        ("Paper guards", 5, 1.5, 7.5),
+    ]
+    assert all(r["quantity"] * r["unit_price"] == r["line_total"] for r in result.rows)
+    assert sum(r["line_total"] for r in result.rows) == 48

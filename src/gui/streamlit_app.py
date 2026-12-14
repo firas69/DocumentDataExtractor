@@ -104,7 +104,10 @@ def author(state, client):
                                file_name="sample-previews.json", mime="application/json")
         for issue in checked.issues:
             st.error(issue)
-        if not checked.issues:
+        installed_ids = {candidate.blueprint_id for candidate in state.builtins}
+        if not checked.issues and checked.blueprint["blueprint_id"] in installed_ids:
+            st.info("This name belongs to a read-only startup template. You can inspect the preview here.")
+        elif not checked.issues:
             st.success("Preview passed on every sample.")
             reason = st.text_input("Activation reason", key=stamp+"reason")
             accept = st.checkbox("I checked the source labels, totals and absent charges.", key=stamp+"confirm")
@@ -218,7 +221,7 @@ def main():
     st.set_page_config(page_title="Document Data Extractor", layout="wide")
     st.title("Document Data Extractor")
     if "workspace" not in st.session_state:
-        st.session_state.workspace = Session(load_blueprints([ROOT / "test_files/blueprints"]))
+        st.session_state.workspace = Session(load_blueprints([ROOT / "examples/invoices/catalog"]))
         st.session_state.client = Ollama(model=os.environ.get("DDE_OLLAMA_MODEL", "qwen2.5:7b-instruct"),
                                          port=int(os.environ.get("DDE_OLLAMA_PORT", "11434")))
     state, client = st.session_state.workspace, st.session_state.client

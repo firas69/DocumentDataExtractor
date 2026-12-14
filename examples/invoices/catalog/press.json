@@ -1,0 +1,257 @@
+{
+  "blueprint_id": "supplier-brindle-orbit-press",
+  "document_family": "supplier_invoice",
+  "profile": "supplier-invoice-v1",
+  "blueprint_metadata": {
+    "blueprint_name": "Brindle Orbit Press"
+  },
+  "routing_anchors": [
+    "Brindle Orbit Press",
+    "Print services invoice"
+  ],
+  "fields": [
+    {
+      "name": "invoice.invoice_number",
+      "output_key": "invoice.invoice_number",
+      "required": true,
+      "data_type": "string",
+      "possible_labels": [
+        "Invoice code"
+      ],
+      "extraction_strategy": "literal_label",
+      "extraction": {
+        "position": "inline",
+        "reserved": [
+          "amount payable",
+          "billed by",
+          "brindle orbit press",
+          "currency",
+          "freight",
+          "invoice code",
+          "issue date",
+          "print services",
+          "print services invoice",
+          "sales tax"
+        ]
+      },
+      "normalization": {
+        "currency": "USD",
+        "decimal": "."
+      }
+    },
+    {
+      "name": "invoice.invoice_date",
+      "output_key": "invoice.invoice_date",
+      "required": true,
+      "data_type": "date",
+      "possible_labels": [
+        "Issue date"
+      ],
+      "extraction_strategy": "literal_label",
+      "extraction": {
+        "position": "inline",
+        "reserved": [
+          "amount payable",
+          "billed by",
+          "brindle orbit press",
+          "currency",
+          "freight",
+          "invoice code",
+          "issue date",
+          "print services",
+          "print services invoice",
+          "sales tax"
+        ]
+      },
+      "normalization": {
+        "currency": "USD",
+        "decimal": "."
+      }
+    },
+    {
+      "name": "supplier.name",
+      "output_key": "supplier.name",
+      "required": true,
+      "data_type": "string",
+      "possible_labels": [
+        "Billed by"
+      ],
+      "extraction_strategy": "literal_label",
+      "extraction": {
+        "position": "inline",
+        "reserved": [
+          "amount payable",
+          "billed by",
+          "brindle orbit press",
+          "currency",
+          "freight",
+          "invoice code",
+          "issue date",
+          "print services",
+          "print services invoice",
+          "sales tax"
+        ]
+      },
+      "normalization": {
+        "currency": "USD",
+        "decimal": "."
+      }
+    },
+    {
+      "name": "amounts.total",
+      "output_key": "amounts.total",
+      "required": true,
+      "data_type": "money",
+      "possible_labels": [
+        "Amount payable"
+      ],
+      "extraction_strategy": "literal_label",
+      "extraction": {
+        "position": "inline",
+        "reserved": [
+          "amount payable",
+          "billed by",
+          "brindle orbit press",
+          "currency",
+          "freight",
+          "invoice code",
+          "issue date",
+          "print services",
+          "print services invoice",
+          "sales tax"
+        ]
+      },
+      "normalization": {
+        "currency": "USD",
+        "decimal": "."
+      }
+    },
+    {
+      "name": "amounts.currency",
+      "output_key": "amounts.currency",
+      "required": true,
+      "data_type": "currency_code",
+      "possible_labels": [
+        "Currency"
+      ],
+      "extraction_strategy": "literal_label",
+      "extraction": {
+        "position": "inline",
+        "reserved": [
+          "amount payable",
+          "billed by",
+          "brindle orbit press",
+          "currency",
+          "freight",
+          "invoice code",
+          "issue date",
+          "print services",
+          "print services invoice",
+          "sales tax"
+        ]
+      },
+      "normalization": {
+        "currency": "USD",
+        "decimal": "."
+      }
+    },
+    {
+      "name": "amounts.subtotal",
+      "output_key": "amounts.subtotal",
+      "required": false,
+      "data_type": "money",
+      "possible_labels": [
+        "Print services"
+      ],
+      "extraction_strategy": "literal_label",
+      "extraction": {
+        "position": "inline",
+        "reserved": [
+          "amount payable",
+          "billed by",
+          "brindle orbit press",
+          "currency",
+          "freight",
+          "invoice code",
+          "issue date",
+          "print services",
+          "print services invoice",
+          "sales tax"
+        ]
+      },
+      "normalization": {
+        "currency": "USD",
+        "decimal": "."
+      }
+    },
+    {
+      "name": "amounts.tax",
+      "output_key": "amounts.tax",
+      "required": false,
+      "data_type": "money",
+      "possible_labels": [
+        "Sales tax"
+      ],
+      "extraction_strategy": "literal_label",
+      "extraction": {
+        "position": "inline",
+        "reserved": [
+          "amount payable",
+          "billed by",
+          "brindle orbit press",
+          "currency",
+          "freight",
+          "invoice code",
+          "issue date",
+          "print services",
+          "print services invoice",
+          "sales tax"
+        ]
+      },
+      "normalization": {
+        "currency": "USD",
+        "decimal": "."
+      }
+    },
+    {
+      "name": "amounts.shipping",
+      "output_key": "amounts.shipping",
+      "required": false,
+      "data_type": "money",
+      "possible_labels": [
+        "Freight"
+      ],
+      "extraction_strategy": "literal_label",
+      "extraction": {
+        "position": "inline",
+        "reserved": [
+          "amount payable",
+          "billed by",
+          "brindle orbit press",
+          "currency",
+          "freight",
+          "invoice code",
+          "issue date",
+          "print services",
+          "print services invoice",
+          "sales tax"
+        ]
+      },
+      "normalization": {
+        "currency": "USD",
+        "decimal": "."
+      }
+    }
+  ],
+  "balance_check": {
+    "currency": "amounts.currency",
+    "total": "amounts.total",
+    "add": [
+      "amounts.subtotal",
+      "amounts.tax",
+      "amounts.shipping"
+    ],
+    "subtract": []
+  },
+  "version": "e5f837dd0716"
+}

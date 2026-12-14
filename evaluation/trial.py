@@ -5,7 +5,7 @@ from pathlib import Path
 
 from blueprint_authoring.ollama import Ollama, MODEL
 from blueprint_authoring.profile import Configuration, preview
-from classification import load_blueprints
+from evaluation.historical_catalog import historical_catalog
 from normalizer import normalize_pdf_file
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,7 +16,7 @@ def trial(model, port, output):
     output.parent.mkdir(parents=True, exist_ok=True)
     client = Ollama(model=model, port=port)
     report = []
-    catalog = load_blueprints([ROOT / "test_files/blueprints"])
+    catalog = historical_catalog()
     for name, prefix in CASES:
         manual = Configuration.model_validate_json((ROOT / f"examples/{name}.json").read_bytes())
         samples = [normalize_pdf_file(ROOT / f"evaluation/corpus/development/{prefix}-{i}.pdf") for i in (701, 700)]

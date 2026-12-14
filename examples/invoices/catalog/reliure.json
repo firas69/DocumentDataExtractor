@@ -1,0 +1,258 @@
+{
+  "blueprint_id": "supplier-papier-brumelune",
+  "document_family": "supplier_invoice",
+  "profile": "supplier-invoice-v1",
+  "blueprint_metadata": {
+    "blueprint_name": "Papier Brumelune"
+  },
+  "routing_anchors": [
+    "Papier Brumelune",
+    "Facture de reliure"
+  ],
+  "fields": [
+    {
+      "name": "invoice.invoice_number",
+      "output_key": "invoice.invoice_number",
+      "required": true,
+      "data_type": "string",
+      "possible_labels": [
+        "Numéro de pièce"
+      ],
+      "extraction_strategy": "literal_label",
+      "extraction": {
+        "position": "inline",
+        "reserved": [
+          "date de facture",
+          "facture de reliure",
+          "monnaie",
+          "montant ht",
+          "net à régler",
+          "numéro de pièce",
+          "papier brumelune",
+          "remise",
+          "tva",
+          "émetteur"
+        ]
+      },
+      "normalization": {
+        "currency": "EUR",
+        "decimal": ","
+      }
+    },
+    {
+      "name": "invoice.invoice_date",
+      "output_key": "invoice.invoice_date",
+      "required": true,
+      "data_type": "date",
+      "possible_labels": [
+        "Date de facture"
+      ],
+      "extraction_strategy": "literal_label",
+      "extraction": {
+        "position": "inline",
+        "reserved": [
+          "date de facture",
+          "facture de reliure",
+          "monnaie",
+          "montant ht",
+          "net à régler",
+          "numéro de pièce",
+          "papier brumelune",
+          "remise",
+          "tva",
+          "émetteur"
+        ]
+      },
+      "normalization": {
+        "currency": "EUR",
+        "decimal": ","
+      }
+    },
+    {
+      "name": "supplier.name",
+      "output_key": "supplier.name",
+      "required": true,
+      "data_type": "string",
+      "possible_labels": [
+        "Émetteur"
+      ],
+      "extraction_strategy": "literal_label",
+      "extraction": {
+        "position": "inline",
+        "reserved": [
+          "date de facture",
+          "facture de reliure",
+          "monnaie",
+          "montant ht",
+          "net à régler",
+          "numéro de pièce",
+          "papier brumelune",
+          "remise",
+          "tva",
+          "émetteur"
+        ]
+      },
+      "normalization": {
+        "currency": "EUR",
+        "decimal": ","
+      }
+    },
+    {
+      "name": "amounts.total",
+      "output_key": "amounts.total",
+      "required": true,
+      "data_type": "money",
+      "possible_labels": [
+        "Net à régler"
+      ],
+      "extraction_strategy": "literal_label",
+      "extraction": {
+        "position": "inline",
+        "reserved": [
+          "date de facture",
+          "facture de reliure",
+          "monnaie",
+          "montant ht",
+          "net à régler",
+          "numéro de pièce",
+          "papier brumelune",
+          "remise",
+          "tva",
+          "émetteur"
+        ]
+      },
+      "normalization": {
+        "currency": "EUR",
+        "decimal": ","
+      }
+    },
+    {
+      "name": "amounts.currency",
+      "output_key": "amounts.currency",
+      "required": true,
+      "data_type": "currency_code",
+      "possible_labels": [
+        "Monnaie"
+      ],
+      "extraction_strategy": "literal_label",
+      "extraction": {
+        "position": "inline",
+        "reserved": [
+          "date de facture",
+          "facture de reliure",
+          "monnaie",
+          "montant ht",
+          "net à régler",
+          "numéro de pièce",
+          "papier brumelune",
+          "remise",
+          "tva",
+          "émetteur"
+        ]
+      },
+      "normalization": {
+        "currency": "EUR",
+        "decimal": ","
+      }
+    },
+    {
+      "name": "amounts.subtotal",
+      "output_key": "amounts.subtotal",
+      "required": false,
+      "data_type": "money",
+      "possible_labels": [
+        "Montant HT"
+      ],
+      "extraction_strategy": "literal_label",
+      "extraction": {
+        "position": "inline",
+        "reserved": [
+          "date de facture",
+          "facture de reliure",
+          "monnaie",
+          "montant ht",
+          "net à régler",
+          "numéro de pièce",
+          "papier brumelune",
+          "remise",
+          "tva",
+          "émetteur"
+        ]
+      },
+      "normalization": {
+        "currency": "EUR",
+        "decimal": ","
+      }
+    },
+    {
+      "name": "amounts.tax",
+      "output_key": "amounts.tax",
+      "required": false,
+      "data_type": "money",
+      "possible_labels": [
+        "TVA"
+      ],
+      "extraction_strategy": "literal_label",
+      "extraction": {
+        "position": "inline",
+        "reserved": [
+          "date de facture",
+          "facture de reliure",
+          "monnaie",
+          "montant ht",
+          "net à régler",
+          "numéro de pièce",
+          "papier brumelune",
+          "remise",
+          "tva",
+          "émetteur"
+        ]
+      },
+      "normalization": {
+        "currency": "EUR",
+        "decimal": ","
+      }
+    },
+    {
+      "name": "amounts.discount",
+      "output_key": "amounts.discount",
+      "required": false,
+      "data_type": "money",
+      "possible_labels": [
+        "Remise"
+      ],
+      "extraction_strategy": "literal_label",
+      "extraction": {
+        "position": "inline",
+        "reserved": [
+          "date de facture",
+          "facture de reliure",
+          "monnaie",
+          "montant ht",
+          "net à régler",
+          "numéro de pièce",
+          "papier brumelune",
+          "remise",
+          "tva",
+          "émetteur"
+        ]
+      },
+      "normalization": {
+        "currency": "EUR",
+        "decimal": ","
+      }
+    }
+  ],
+  "balance_check": {
+    "currency": "amounts.currency",
+    "total": "amounts.total",
+    "add": [
+      "amounts.subtotal",
+      "amounts.tax"
+    ],
+    "subtract": [
+      "amounts.discount"
+    ]
+  },
+  "version": "7aac70c4210f"
+}

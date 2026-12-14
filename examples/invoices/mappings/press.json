@@ -1,0 +1,23 @@
+{
+  "name": "Brindle Orbit Press",
+  "currency": "USD",
+  "decimal": ".",
+  "proposal": {
+    "profile": "supplier-invoice-v1",
+    "anchors": [
+      1,
+      2
+    ],
+    "mappings": {
+      "invoice.invoice_number": 3,
+      "invoice.invoice_date": 4,
+      "supplier.name": 5,
+      "amounts.currency": 6,
+      "amounts.subtotal": 7,
+      "amounts.tax": 8,
+      "amounts.shipping": 9,
+      "amounts.discount": 0,
+      "amounts.total": 10
+    }
+  }
+}

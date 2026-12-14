@@ -2,13 +2,12 @@ from pathlib import Path
 
 from normalizer import normalize_pdf_file
 
-ROOT = Path(__file__).resolve().parents[1]
 
-
-def test_pdf_normalizer_returns_expected_shape():
-    normalized = normalize_pdf_file(ROOT / "test_files" / "pdfs" / "invoice_2_generated_variant.pdf")
-
-    assert normalized["document_id"] == "invoice_2_generated_variant"
-    assert normalized["pages"]
-    assert normalized["pages"][0]["lines"]
-    assert "INV-2026-1047" in normalized["full_text"]
+def test_text_pdf_preserves_numbered_lines_and_accents():
+    pdf = Path(__file__).resolve().parents[1] / "examples/invoices/incoming/reliure-valid.pdf"
+    doc = normalize_pdf_file(pdf)
+    assert doc["document_id"] == "reliure-valid"
+    page, = doc["pages"]
+    assert page["page_number"] == 1
+    assert page["lines"][4] == {"line_number": 5, "text": "Numéro de pièce: PBL-812", "page_number": 1}
+    assert "Net à régler: 180,00" in doc["full_text"]

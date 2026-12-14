@@ -26,7 +26,7 @@ def samples():
 
 @pytest.fixture
 def session(samples):
-    state = Session(load_blueprints([ROOT / "test_files/blueprints"]))
+    state = Session(load_blueprints([ROOT / "examples/invoices/catalog"]))
     checked = preview(CONFIG, samples, state.catalog)
     assert not checked.issues
     state.activate(CONFIG, samples, checked.fingerprint, "Verified printed amounts", {"method": "manual test"})

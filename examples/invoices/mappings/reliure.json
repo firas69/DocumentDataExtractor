@@ -1,0 +1,23 @@
+{
+  "name": "Papier Brumelune",
+  "currency": "EUR",
+  "decimal": ",",
+  "proposal": {
+    "profile": "supplier-invoice-v1",
+    "anchors": [
+      1,
+      2
+    ],
+    "mappings": {
+      "invoice.invoice_number": 5,
+      "invoice.invoice_date": 4,
+      "supplier.name": 3,
+      "amounts.currency": 6,
+      "amounts.subtotal": 7,
+      "amounts.tax": 8,
+      "amounts.shipping": 0,
+      "amounts.discount": 9,
+      "amounts.total": 10
+    }
+  }
+}

@@ -6,7 +6,11 @@ Can a reusable, reviewed mapping route and extract invoices with new values whil
 
 Four development invoices comprise two examples from each of two fictional suppliers, Embruns in French/EUR and Copper Fern in English/USD. A fifth development PDF contains just one routing heading. The 12 valid held-out invoices have different references, dates and amounts. Nine edge PDFs cover a missing total, conflicting total, ambiguous date, conflicting currency, competing headings, unrelated text, another unknown layout, a blank page and corrupt bytes. The empty page represents textless input. The suite also exercises encrypted and partially textless PDFs. The expected ledger predates the extraction implementation. Model prompts contain only development line text and fixed profile definitions.
 
-The three original templates and their four PDFs remain regression fixtures. Nine historical normalized variants live under tests/fixtures/variants. All four actual PDFs must route to their original template. The NovaFlow variant has five independently asserted item rows, quantities, unit prices, USD line totals and a USD 5,520.75 balance. The original normalized-only tests hid two discrepancies on a fresh PDF read: the invoice identifier could become LTD and five complete item rows could be interpreted as stacked cells. Tests now check the normal PDF path for both.
+The measured baseline used the original three templates. The evaluation and development trial load those exact blueprint bytes from local Git revision `0ca0cebe6150de2adcc862d2c42ad6bdfc9acd39`. Use a full clone for replay. The app loads its two current sample templates independently. The published scores below refer to the sealed study.
+
+### Sample coverage after the catalog change
+
+The four old PDFs, their saved normalized JSON, three blueprints and nine variants were retired from the current tree. The exact bill-of-lading and bank-statement field/table outputs, the original invoice’s five printed rows, and the nine variants’ warning counts no longer have document-specific regression tests. The generic field, table, currency, validator and legacy-import tests remain. A fictional five-row table now checks individual quantities, unit prices, totals and their sum. A separate classifier test exercises the close-score acceptance rule. The [new invoice tests](../tests/test_sample_invoices.py) use real PDF bytes and independent expectations for both languages, source-line evidence, missing and inconsistent values, unknown routing, and all three export gates.
 
 ## Measures
 
