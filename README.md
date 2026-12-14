@@ -1,6 +1,10 @@
 # Document Data Extractor
 
-Document Data Extractor turns text-based supplier PDFs into reviewable JSON and CSV. A reviewer defines a supplier’s layout once, using sample invoices and an optional local Ollama model. For each incoming PDF, the app reads the text, selects an active blueprint, and extracts values with their source lines. Only reviewed, approved records can be exported.
+Repeatedly copying invoice fields into an export leaves room for transcription errors, duplicate payments, and incorrect totals. Document Data Extractor turns supported text-based supplier PDFs into structured records with source-line evidence. An optional local Ollama model proposes label mappings during onboarding. A reviewer verifies the mapping before activation, then checks the evidence for each invoice before export. Runtime extraction is deterministic.
+
+In the sealed study, all six final-prompt drafts needed a supplier-label correction. After review, the manual and model-assisted mappings both routed **12/12** valid invoices and matched **60/60** required values across two similar layouts. The study did not measure human productivity. [Evaluation results and limitations](docs/EVALUATION.md)
+
+![Invoice review in the Embruns demonstration](docs/assets/invoice-review.png)
 
 The app starts with two reviewed mappings for fictional suppliers. Brindle Orbit Press bills print work in USD and adds freight. Papier Brumelune bills bookbinding in EUR and deducts a discount. Both layouts produce source-line evidence for each field.
 
@@ -30,7 +34,7 @@ Open **Extract documents**, upload the five [incoming sample PDFs](examples/invo
 | [Missing invoice number](examples/invoices/incoming/reliure-missing.pdf) | The EUR 58,00 total balances. The missing required identifier blocks export. |
 | [Unknown layout](examples/invoices/incoming/unknown.pdf) | Neither mapping matches. The app abstains before extraction. |
 
-Compare the source lines with the valid PDFs. After you explicitly approve a record, it becomes available for JSON, CSV, or ZIP download. To inspect how the templates were built, open **Author blueprint** and pair an [authoring PDF](examples/invoices/authoring) with its [editable mapping](examples/invoices/mappings). [Walkthrough and optional Ollama setup](docs/DEVELOPER_GUIDE.md)
+Compare the source lines with the valid PDFs. After you explicitly approve a record, it becomes available for JSON, CSV, or ZIP download. If you upload an identical copy or a second PDF with the same supplier and reference, the app reports the duplicate. To inspect how the templates were built, open **Author blueprint** and pair an [authoring PDF](examples/invoices/authoring) with its [editable mapping](examples/invoices/mappings). [Walkthrough and optional Ollama setup](docs/DEVELOPER_GUIDE.md)
 
 ## Use the engine from Python
 
@@ -57,7 +61,7 @@ python -m pytest -q
 python -m evaluation.run
 ```
 
-On a separate sealed corpus spanning two other synthetic supplier layouts, both manual and reviewed model templates routed **12/12 valid invoices**, matched **60/60 required values**, and allowed **0/9 edge cases** through the export gate. Extraction made zero model calls. These measurements cover single-page English and French text invoices with stable labels. Scans, handwriting, and unseen layout structures are outside the study. [Results and limitations](docs/EVALUATION.md)
+Run the evaluation from a full Git clone. It checks the 12 valid invoices, the five routing and format controls, and the four defective invoices against the sealed ledger. [Evaluation protocol](docs/EVALUATION.md)
 
 | Where to look | What it does |
 | --- | --- |

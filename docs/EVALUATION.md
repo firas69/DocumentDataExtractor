@@ -10,14 +10,14 @@ The measured baseline used the original three templates. The evaluation and deve
 
 ### Sample coverage after the catalog change
 
-The four old PDFs, their saved normalized JSON, three blueprints and nine variants were retired from the current tree. The exact bill-of-lading and bank-statement field/table outputs, the original invoice’s five printed rows, and the nine variants’ warning counts no longer have document-specific regression tests. The generic field, table, currency, validator and legacy-import tests remain. A fictional five-row table now checks individual quantities, unit prices, totals and their sum. A separate classifier test exercises the close-score acceptance rule. The [new invoice tests](../tests/test_sample_invoices.py) use real PDF bytes and independent expectations for both languages, source-line evidence, missing and inconsistent values, unknown routing, and all three export gates.
+The four old PDFs, their saved normalized JSON, three blueprints and nine variants were retired from the current tree. The exact bill-of-lading and bank-statement field/table outputs and the nine variants’ warning counts no longer have document-specific regression tests. A compatibility test reads the historical invoice and blueprint from Git and verifies all five printed rows. The generic field, table, currency, validator and legacy-import tests remain. A fictional five-row table now checks individual quantities, unit prices, totals and their sum. A separate classifier test exercises the close-score acceptance rule. The [new invoice tests](../tests/test_sample_invoices.py) use real PDF bytes and independent expectations for both languages, source-line evidence, missing and inconsistent values, unknown routing, and all three export gates.
 
 ## Measures
 
 - **Routing** counts exact intended template identities over 12 valid documents. A known route to the wrong template earns zero.
 - **Required fields** counts five paths per valid PDF, with 60 opportunities. Dates and trimmed identifiers use string equality. Money uses a canonical currency and two-decimal amount. Every approved document must also match printed subtotal and tax.
 - **Rejection** requires the expected unknown, ambiguous or unsupported state. Each of four defective invoices must route correctly, trigger its specified issue code and remain ineligible.
-- **Export integrity** checks every approved result against the sealed fields and correct page and line for all seven printed values. The evaluation reviewer is code comparing against the ledger. It reopens the JSON and ZIP contents and compares CSV record identities. The separate browser run also reopens the downloaded CSV amount and the individually archived JSON.
+- **Export integrity** checks every approved result against the sealed fields and correct page and line for all seven printed values. The evaluation reviewer is code comparing against the ledger. It reopens the JSON and ZIP contents and compares CSV record identities, amounts, and currencies against the sealed labels. The separate browser run also reopens the downloaded CSV amount and the individually archived JSON.
 - **Runtime latency** measures PDF read, normalization, classification and extraction inside the local harness. It excludes user interaction, comparison and file export. A counter instruments the generation method during evaluation.
 
 ## Reproduce
@@ -27,7 +27,9 @@ python -m pytest -q
 python -m evaluation.run
 ```
 
-The second command writes outputs/evaluation/results.json and a representative approved result. The committed snapshots preserve the measured run. [Per-case results](../evaluation/results.json) · [Approved example](../examples/approved-result.json)
+The hardened suite has 64 tests. The replay writes `outputs/evaluation/results.json` and a representative approved result. Both reviewed catalogs must route all 12 valid invoices, match all 60 required values and the seven printed fields per invoice, verify all evidence positions, match all five abstention states, detect all four defects, and reopen exactly 12 correct approvals across all formats. Every catalog must keep negative exports at zero. The replay aborts before any model inference attempt. Integrity failures remain active under `python -O`.
+
+The committed snapshots preserve the original measurement and model provenance. Evaluation snapshots can be generated separately from the implementation commits. A replay reports current execution times and leaves the historical measurements intact. [Per-case results](../evaluation/results.json) · [Approved example](../examples/approved-result.json)
 
 ## Measured results
 
@@ -53,7 +55,7 @@ Windows 11, Python 3.13.7, Intel Core Ultra 5 125U, 16,605,564,928 bytes of RAM 
 | Bounded heading candidates, three attempts per layout | 6/6 | 48/54 | 0/6 |
 | Reviewed selections, one chosen draft per layout | 2/2 | 18/18 | 2/2 |
 
-Every initial draft used a supplier field/value line as a heading. The compiler rejected each. With eligible heading lines supplied to the second prompt, all six drafts selected the correct headings, then mapped supplier.name to the heading on line 1. The printed legal name is on line 5 on both layouts. The three attempts for each layout produced the same selections. We retained the first, corrected that one field per layout against the development samples, and bound each correction to the original proposal hash. The raw candidates never received approval. [Initial trial log](../evaluation/trials-initial.json) · [Second trial log](../evaluation/trials.json) · [Reviewed changes](../evaluation/reviews.json)
+Every initial draft used a supplier field/value line as a heading. The compiler rejected each. With eligible heading lines supplied to the second prompt, all six drafts selected the correct headings, then mapped supplier.name to the heading on line 1. The printed legal name is on line 5 on both layouts. The three attempts for each layout produced the same selections. We retained the first, corrected that one field per layout against the development samples, and bound each correction to the original proposal hash. All six final-prompt raw proposals required correction before activation. The model contributed candidate headings and 48 of 54 correct field selections in that run. [Initial trial log](../evaluation/trials-initial.json) · [Second trial log](../evaluation/trials.json) · [Reviewed changes](../evaluation/reviews.json)
 
 The first model request took 64.47 seconds including cold loading. The six second-prompt trials took 43.056, 22.090, 22.958, 36.490, 21.120 and 21.818 seconds, respectively. All six were under the 60-second warm target. Only this model size was benchmarked. In the separate recorded browser run the model action took 108.41 seconds including model loading and UI latency. Activation took 124.18 seconds from the start of that scripted onboarding sequence, including inspection pauses. The run made one live model call, corrected one field, stopped its private model server, and reopened an approved batch containing INV-702 alone.
 
@@ -61,7 +63,7 @@ The blank-form manual browser run took 18.712 seconds to activation and produced
 
 ## Interpretation
 
-The layouts use the same field order, one page, clean text, stable printed labels and simple totals. The model can succeed on this task by identifying a small set of label lines. The trial cannot support a claim about changing field order, OCR, production document populations or general extraction accuracy. The catalog baseline measures behavior before adding the new layouts. It has no appropriate blueprint for them. Manual and assisted mappings use the same compiler, financial policies and deterministic extraction path.
+The layouts use the same field order, one page, clean text, stable printed labels and simple totals. The model can succeed on this task by identifying a small set of label lines. The trial cannot support a claim about changing field order, OCR, production document populations or general extraction accuracy. The original catalog measures coverage before adding these layouts. It contains no matching blueprint for either supplier. Manual and reviewed model mappings use the same compiler, financial policies, and deterministic extraction path and reached equivalent final results.
 
 The browser operator and evaluation comparator are automated. The owner reviewed the sealed labels. Timed, independently observed human authoring and review were outside the collected measurements. No human time-saving or causal speedup is claimed.
 

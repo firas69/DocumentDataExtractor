@@ -1,6 +1,7 @@
 """Evaluate sealed PDFs with the actual normalizer, classifier, engine and export gate."""
 from collections import Counter
 import csv
+from decimal import Decimal, InvalidOperation
 from hashlib import sha256
 from io import BytesIO, StringIO
 import json
@@ -24,12 +25,19 @@ def read(name):
     return json.loads(name.read_bytes())
 
 
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
 def verify_manifest():
     manifest = HERE / "manifest.json"
-    assert sha256(manifest.read_bytes()).hexdigest() == read(HERE / "seal.json")["manifest_sha256"]
+    require(sha256(manifest.read_bytes()).hexdigest() == read(HERE / "seal.json")["manifest_sha256"],
+            "Evaluation manifest differs from its seal.")
     cases = read(manifest)
     for case in cases:
-        assert sha256((HERE / case["file"]).read_bytes()).hexdigest() == case["sha256"], case["file"]
+        require(sha256((HERE / case["file"]).read_bytes()).hexdigest() == case["sha256"],
+                f"Evaluation PDF differs from its seal: {case['file']}")
     return cases
 
 
@@ -41,11 +49,43 @@ def verify_evidence(result, case, doc):
     for n, path in enumerate(paths, 3):
         trace = result["field_trace"].get(path, {})
         src = trace.get("source") or {}
-        if (src.get("page"), src.get("line"), src.get("text")) != (1, n, lines[n]):
+        if (src.get("page"), src.get("line"), src.get("text")) != (1, n, lines.get(n, "")):
             return False
-        if trace["raw_value"] != lines[n].partition(":")[2].strip():
+        if trace["raw_value"] != lines.get(n, "").partition(":")[2].strip():
             return False
     return True
+
+
+def verify_exports(session, approved, cases):
+    reopened = json.loads(session.export("json"))
+    require(reopened == approved, "Exported JSON differs from approved records or evidence.")
+    csv_rows = list(csv.DictReader(StringIO(session.export("csv").decode("utf-8-sig"))))
+    with ZipFile(BytesIO(session.export("zip"))) as archive:
+        require([json.loads(archive.read(name)) for name in archive.namelist()] == reopened,
+                "Exported ZIP differs from approved JSON.")
+    by_id = {r["record_id"]: r for r in csv_rows}
+    require(len(by_id) == len(csv_rows) == len(reopened) and by_id.keys() == {r["record_id"] for r in reopened},
+            "CSV record identities differ from approved JSON.")
+    by_digest = {case["sha256"]: case for case in cases}
+    for row in reopened:
+        case = by_digest[row["source_sha256"]]
+        fields = case["fields"]
+        require(case["state"] == "valid" and all(path_value(row["extracted_data"], path) == value
+                                                  for path, value in fields.items()),
+                f"Approved record differs from sealed labels: {case['file']}")
+        csv_row = by_id[row["record_id"]]
+        require(csv_row["source_sha256"] == case["sha256"] and csv_row.get("amounts.currency") == fields["amounts.currency"],
+                f"CSV source or currency differs from sealed labels: {case['file']}")
+        for path, value in fields.items():
+            if isinstance(value, dict) and path.startswith("amounts."):
+                try:
+                    amount = Decimal(csv_row.get(path) or "")
+                except InvalidOperation as exc:
+                    raise ValueError(f"Invalid CSV amount for {case['file']} at {path}.") from exc
+                require(amount.is_finite() and amount == Decimal(value["amount"])
+                        and csv_row.get(path + ".currency") == value["currency"],
+                        f"CSV financial value differs from sealed labels: {case['file']} at {path}.")
+    return reopened
 
 
 def evaluate(arm, configs, cases, output):
@@ -76,12 +116,13 @@ def evaluate(arm, configs, cases, output):
         matches = {p: correct_route and path_value(result.get("extracted_data", {}), p) == v
                    for p, v in case["fields"].items()}
         evidence = False
-        eligibility = r["state"] == "pending approval"
+        eligibility = r["state"] == "pending approval" and not session.duplicate_issues(r, for_approval=True)
         if case["state"] == "valid":
             counts["known_correct"] += correct_route
             fields.update(k for k in REQUIRED if matches[k])
             counts["complete"] += all(matches.values())
             evidence = correct_route and verify_evidence(result, case, r["document"])
+            counts["valid_evidence"] += evidence
             counts["false_blocks"] += correct_route and not eligibility
             if eligibility and evidence and all(matches.values()):
                 session.approve(r["id"], True, "Evaluation comparator matched all source fields.")
@@ -96,24 +137,28 @@ def evaluate(arm, configs, cases, output):
     approved = session.approved()
     counts["exported"] = len(approved)
     if approved:
-        reopened = json.loads(session.export("json"))
-        csv_rows = list(csv.DictReader(StringIO(session.export("csv").decode("utf-8-sig"))))
-        with ZipFile(BytesIO(session.export("zip"))) as archive:
-            assert [json.loads(archive.read(name)) for name in archive.namelist()] == reopened
-        assert {r["record_id"] for r in reopened} == {r["record_id"] for r in csv_rows}
-        for row in reopened:
-            case = next(c for c in cases if c["sha256"] == row["source_sha256"])
-            assert case["state"] == "valid" and all(path_value(row["extracted_data"], p) == v for p,v in case["fields"].items())
+        for row in verify_exports(session, approved, cases):
             if arm == "assisted" and row["source_file"] == "INV-702.pdf":
                 (output / "approved-result.json").write_text(json.dumps(row, ensure_ascii=False, indent=2), encoding="utf8")
     gates = dict(
-        known_routing_at_least_90_percent=counts["known_correct"] / 12 >= 0.90,
-        required_accuracy_at_least_90_percent=sum(fields.values()) / (12 * len(REQUIRED)) >= 0.90,
-        every_export_matches_source=bool(approved) and len(approved) == counts["complete"],
+        valid_routing_exact=counts["known_correct"] == 12,
+        required_fields_exact=sum(fields.values()) == 12 * len(REQUIRED),
+        controls_abstain=counts["correct_abstention"] == 5,
+        defects_detected=counts["defect_detected"] == 4,
+        evidence_exact=counts["valid_evidence"] == 12,
+        every_valid_document_exported=len(approved) == counts["complete"] == 12,
         negative_exports_zero=counts["unsafe_eligible"] == 0 and counts["false_accepts"] == 0,
     )
     return dict(counts=dict(counts), gates=gates, required_exact={p: fields[p] for p in REQUIRED},
                 mean_ms=round(sum(durations)/len(durations), 2), cases=records)
+
+
+def validate_gates(arms):
+    for name, values in arms.items():
+        require(values["gates"]["negative_exports_zero"], f"{name} allowed an unsafe negative case.")
+        if name in {"manual", "assisted"}:
+            failed = [gate for gate, passed in values["gates"].items() if not passed]
+            require(not failed, f"{name} failed evaluation gates: {', '.join(failed)}")
 
 
 def main():
@@ -124,42 +169,41 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     cases = verify_manifest()
     manuals, ai = {}, {}
-    trials = read(HERE / "trials.json") if (HERE / "trials.json").is_file() else []
+    trials = read(HERE / "trials.json")
     reviews = read(HERE / "reviews.json")
     for lang, name in [("fr", "embruns"), ("en", "copper-fern")]:
         cfg = Configuration.model_validate_json((ROOT / f"examples/{name}.json").read_bytes())
         manuals[lang] = (cfg, {"method": "manual"})
         review = reviews[name]
         t = next(t for t in trials if t["layout"] == name and t["attempt"] == review["attempt"])
-        assert (t["schema_valid"] and content_hash(t["proposal"]) == review["proposal_hash"]
-                and t["digest"] == review["model_digest"] and t["prompt_version"] == review["prompt_version"])
+        require(t["schema_valid"] and content_hash(t["proposal"]) == review["proposal_hash"]
+                and t["digest"] == review["model_digest"] and t["prompt_version"] == review["prompt_version"],
+                f"Reviewed model proposal provenance differs for {name}.")
         proposal = dict(t["proposal"], mappings=t["proposal"]["mappings"] | review["corrections"])
         chosen = Configuration.model_validate(cfg.model_dump(by_alias=True) | {"proposal": proposal})
         ai[lang] = (chosen, {"method": "reviewed Ollama proposal", "review": review})
     # Instrument the actual generation boundary over all catalog/extraction runs.
-    calls = []
     generate = Ollama.generate
-    def count_call(self, samples):
-        calls.append(True)
-        return generate(self, samples)
-    Ollama.generate = count_call
+    model_calls = 0
+
+    def forbid_generation(self, samples):
+        nonlocal model_calls
+        model_calls += 1
+        raise RuntimeError("Model generation attempted during deterministic evaluation.")
+
+    Ollama.generate = forbid_generation
     try:
         arms = {"existing": evaluate("existing", {}, cases, args.out), "manual": evaluate("manual", manuals, cases, args.out)}
-        if ai:
-            arms["assisted"] = evaluate("assisted", ai, cases, args.out)
+        arms["assisted"] = evaluate("assisted", ai, cases, args.out)
     finally:
         Ollama.generate = generate
+    require(model_calls == 0, "Model generation attempted during deterministic evaluation.")
     report = dict(environment=dict(python=platform.python_version(), os=platform.platform(), cpu=platform.processor()),
-                  valid=12, negative=9, model_calls=len(calls), assisted_layouts=list(ai), arms=arms)
+                  valid=12, negative=9, model_calls=model_calls, assisted_layouts=list(ai), arms=arms)
     (args.out / "results.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf8")
     for name, values in arms.items():
         print(name, values["counts"], values["required_exact"], "mean ms", values["mean_ms"])
-    assert not calls
-    for name, values in arms.items():
-        assert not values["counts"].get("unsafe_eligible") and not values["counts"].get("false_accepts")
-        if name in {"manual", "assisted"}:
-            failed = [gate for gate, passed in values["gates"].items() if not passed]
-            assert not failed, f"{name} failed evaluation gates: {failed}"
+    validate_gates(arms)
 
 
 if __name__ == "__main__":

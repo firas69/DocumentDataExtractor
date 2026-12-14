@@ -19,6 +19,12 @@ Use a running local Ollama instance at port 11434. Set DDE_OLLAMA_PORT to select
 
 Active recipes and raw uploads belong to the session. No server-side registry is loaded from user filenames. To reload a recipe, import it with representative samples, inspect the evidence and activate again. Imported recipes reference first-sample line numbers, so choose a matching representative sample or remap the lines. Legacy imports use the bounded schema in legacy.py, preview and a separate activation control. Legacy results are available as diagnostic JSON.
 
+## Review duplicates and rejected invoices
+
+An identical upload produces a warning as soon as it is classified. Retain the first copy or remove it to review the next one. Extract both versions of a possible business duplicate to compare the supplier, invoice reference and printed amounts. Remove the incorrect or superseded upload to resolve the conflict. A previously approved record becomes exportable again when its binding is still valid and the conflict is gone. An unsupported or unknown upload has routing or parser evidence in the extraction view.
+
+For an offline onboarding walkthrough, upload `INV-701.pdf` and `INV-700.pdf` from the [Embruns development corpus](../evaluation/corpus/development), then load [the Embruns mapping](../examples/embruns.json). Validate the preview, confirm the source labels and activate. In the extraction view, compare [INV-702](../evaluation/corpus/valid/INV-702.pdf) with [INV-703](../evaluation/corpus/edge/INV-703.pdf). For model-assisted onboarding use **Generate with local model** in place of the import and verify all labels and headings against the samples before activation.
+
 ## Verification
 
 ```sh
@@ -32,7 +38,7 @@ python tools/browser_demo.py --live --out portfolio-output
 
 The browser commands reproduce the separate Embruns evaluation demonstration. The trial and sealed evaluation require a full Git clone for the historical baseline catalog. Run the trial only with the chosen model installed. It uses the two development invoices per layout, saves each attempt to outputs/trials.json and never reads held-out documents. The evaluation replays the published proposals and explicit reviewer edits. The harness checks manifest/PDF hashes before extraction and writes per-case results. Re-running evaluation regenerates observed times, review IDs and the sample export. Rebuilding fixtures uses python -m evaluation.build_corpus. Changes to data or expected labels require a separate review and seal.
 
-The GitHub Actions workflow runs pytest and the sealed evaluation on Windows and Ubuntu with Python 3.13. The interactive browser walkthrough was exercised on Windows 11. On Windows the browser runner uses installed Edge. On Linux/macOS install Playwright Chromium with python -m playwright install chromium. For recording also install the Playwright FFmpeg binary with python -m playwright install ffmpeg. The live recorder starts a dedicated loopback model service and Streamlit subprocess, verifies downloads and stops the owned model service before processing the runtime files. Output and captures go in the gitignored portfolio-output folder. Configuration and human-review controls remain accessible in normal sessions. The scripted demonstration drives those controls as an automated operator.
+GitHub Actions runs pytest and the sealed evaluation on Windows and Ubuntu with Python 3.13. The reference job uses pinned pypdf 7.3.1 and the compatibility job uses 6.21.4. A replay passes only when both reviewed catalogs meet all gates in the [evaluation guide](EVALUATION.md). The interactive browser walkthrough was exercised on Windows 11. On Windows the browser runner uses installed Edge. On Linux/macOS install Playwright Chromium with python -m playwright install chromium. For recording also install the Playwright FFmpeg binary with python -m playwright install ffmpeg. The live recorder starts a dedicated loopback model service and Streamlit subprocess, verifies downloads and stops the owned model service before processing the runtime files. Output and captures go in the gitignored portfolio-output folder. Configuration and human-review controls remain accessible in normal sessions. The scripted demonstration drives those controls as an automated operator.
 
 ## Adding a layout or field
 
