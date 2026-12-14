@@ -164,7 +164,7 @@ def extract(state):
     def reconcile_uploads():
         current_ids = {f.file_id for f in st.session_state.incoming or []}
         for removed in list(bindings.keys() - current_ids):
-            state.records.pop(bindings.pop(removed), None)
+            state.remove(bindings.pop(removed))
     files = st.file_uploader("Incoming PDFs", type="pdf", accept_multiple_files=True, max_upload_size=5,
                              key="incoming", on_change=reconcile_uploads)
     uploads = {f.file_id: f for f in files or []}
@@ -179,6 +179,8 @@ def extract(state):
         with st.container(border=True, key='record_'+uid):
             st.text(record["name"])
             st.write("Status", record["state"])
+            for issue in state.duplicate_issues(record):
+                st.warning(issue)
             if record.get("error"):
                 st.error(record["error"])
                 continue
@@ -207,7 +209,7 @@ def extract(state):
                                    file_name="draft-"+uid+".json", key=uid+"diagnostic")
             if record["state"] == "pending approval":
                 confirm = st.checkbox("I verified the required values against the printed evidence.", key=record["extraction_id"]+"confirmed")
-                if st.button("Approve result", key=uid+"approve", disabled=not confirm):
+                if st.button("Approve result", key=uid+"approve", disabled=not confirm or bool(state.duplicate_issues(record, for_approval=True))):
                     state.approve(uid, confirm)
                     st.rerun()
     approved = state.approved()

@@ -5,13 +5,14 @@ from hashlib import sha256
 from io import BytesIO, StringIO
 import json
 from pathlib import Path
+from unicodedata import normalize
 from uuid import uuid4
 from zipfile import ZipFile, ZIP_DEFLATED
 
 from classification import InvoiceClassifier
 from classification.invoice_classifier import candidate_from_blueprint
 from extraction_engine import ExtractionEngine
-from extraction_engine.integrity import content_hash
+from extraction_engine.integrity import content_hash, path_value
 from normalizer import normalize_pdf_bytes, PdfNormalizationError
 from .legacy import preview_legacy
 from .profile import Configuration, PROFILE, REQUIRED, preview
@@ -78,6 +79,37 @@ class Session:
             record.update(state="unsupported", error=str(exc))
         return record
 
+    def remove(self, key):
+        del self.records[key]
+
+    def duplicate_issues(self, record, *, for_approval=False):
+        others = [other for other in self.records.values() if other["id"] != record["id"]]
+        copies = [other for other in others if other["digest"] == record["digest"]]
+        issues = []
+        first_copy = next(r for r in self.records.values() if r["digest"] == record["digest"])
+        if copies and (not for_approval or first_copy["id"] != record["id"]):
+            name = copies[0]["name"]
+            issues.append(f"Identical PDF content also uploaded as {name!r}. Only the first upload can be approved.")
+        identity = invoice_identity(record)
+        if identity:
+            amounts = (record["result"]["extracted_data"].get("amounts") or {})
+            for other in others:
+                if other["digest"] == record["digest"] or invoice_identity(other) != identity:
+                    continue
+                other_amounts = other["result"]["extracted_data"].get("amounts") or {}
+                conflicts = [
+                    f"{field}: {value['currency']} {value['amount']} vs "
+                    f"{other_amounts[field]['currency']} {other_amounts[field]['amount']}"
+                    for field, value in amounts.items()
+                    if isinstance(value, dict) and isinstance(other_amounts.get(field), dict)
+                    and value != other_amounts[field]
+                ]
+                message = f"Potential duplicate invoice in {other['name']!r}: same supplier and invoice number."
+                if conflicts:
+                    message += " Conflicting amounts (" + ", ".join(conflicts) + ")."
+                issues.append(message + " Remove the conflicting upload to continue.")
+        return issues
+
     def classify(self, record):
         route = InvoiceClassifier(self.catalog).classify(record["document"], record["name"])
         record.update(route=route, state=route.status, result=None, approval=None)
@@ -119,15 +151,28 @@ class Session:
         record = self.records[key]
         if record["state"] != "pending approval" or not confirmed or self.blockers(record):
             raise ValueError("Approval requires verified values, source confirmation and a passing balance.")
+        duplicates = self.duplicate_issues(record, for_approval=True)
+        if duplicates:
+            raise ValueError(" ".join(duplicates))
         record.update(state="approved", approval=dict(binding=self._binding(record), at=timestamp(), reason=reason))
 
     def approved(self):
         rows = []
+        digests = set()
+        identities = set()
         for r in self.records.values():
             if r["state"] != "approved":
                 continue
             if not r["approval"] or self.blockers(r) or r["approval"]["binding"] != self._binding(r):
                 raise ValueError("Stale approval. Reclassify and review.")
+            identity = invoice_identity(r)
+            if r["digest"] in digests or identity in identities:
+                raise ValueError("Duplicate approvals detected. Remove the duplicate uploads and review again.")
+            digests.add(r["digest"])
+            if identity:
+                identities.add(identity)
+            if self.duplicate_issues(r, for_approval=True):
+                continue
             rows.append(dict(record_id=r["id"], source_sha256=r["digest"], source_file=r["name"],
                              review_state="approved", review=r["approval"], **r["result"]))
         return rows
@@ -165,6 +210,17 @@ class Session:
         for row in flat:
             writer.writerow({k: csv_cell(v) for k, v in row.items()})
         return output.getvalue().encode("utf-8-sig")
+
+
+def invoice_identity(record):
+    result = record["result"]
+    if not result or record["route"].blueprint.get("profile") != PROFILE:
+        return None
+    data = result["extracted_data"]
+    values = [path_value(data, key) for key in ("supplier.name", "invoice.invoice_number")]
+    if all(isinstance(value, str) and value.strip() for value in values):
+        return tuple(" ".join(normalize("NFC", value).casefold().split()) for value in values)
+    return None
 
 
 def csv_cell(value):
